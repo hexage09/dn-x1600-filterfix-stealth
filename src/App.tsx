@@ -6,6 +6,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowDown, Bot, Globe, ShieldAlert, Sliders } from 'lucide-react';
 import { CommunityBoardSection } from './components/CommunityBoardSection';
+import { DemoVideoMiniPlayer } from './components/DemoVideoMiniPlayer';
 import { DiffStudioEasterEgg } from './components/DiffStudioEasterEgg';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { FilterShowcaseSection } from './components/FilterShowcaseSection';
@@ -283,6 +284,9 @@ export default function App() {
                   </div>
                 </div>
               </div>
+
+              {/* Compact Real-Hardware Play Demo Mini-Window */}
+              <DemoVideoMiniPlayer lang={lang} />
 
               {/* Full-Width 4-Column Hardware Spec Strip */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
