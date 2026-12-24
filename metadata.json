@@ -1,0 +1,6 @@
+{
+  "name": "DENON DN-X1600 CFW — HACK OR NOTHING v3.1",
+  "description": "Client-side web firmware patcher, safety guide, 24-filter showcase, and community test board for the Denon DN-X1600 custom firmware v3.1 (A/B/C).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

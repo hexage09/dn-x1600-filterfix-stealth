@@ -1,0 +1,89 @@
+{
+  "entities": {
+    "FeedbackReport": {
+      "title": "FeedbackReport",
+      "description": "Community safety report and star rating for Denon DN-X1600 CFW v3.1 (A/B/C).",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "enum": ["A", "B", "C"],
+          "description": "Tested firmware build variant."
+        },
+        "rating": {
+          "type": "number",
+          "description": "User rating from 1 to 5 stars."
+        },
+        "safetyStatus": {
+          "type": "string",
+          "enum": ["safe", "minor_issue", "danger_crash"],
+          "description": "Reported operational safety impression."
+        },
+        "favoriteFilter": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Optional favorite filter character name."
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["Windows", "macOS", "Linux", "Other"],
+          "description": "Host OS used for testing USB audio or flashing."
+        },
+        "isAnonymous": {
+          "type": "boolean",
+          "description": "Whether the reporter chose to post anonymously."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "Display handle or Anonymous label."
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Optional Firebase Auth UID if signed in and opted in."
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "Emoji-friendly user feedback and bug report."
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "ja", "es", "de", "fr", "zh", "ko"],
+          "description": "Language of the submission."
+        },
+        "isPublic": {
+          "type": "boolean",
+          "description": "Marks the report as visible on the public community board."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        }
+      },
+      "required": [
+        "version",
+        "rating",
+        "safetyStatus",
+        "favoriteFilter",
+        "platform",
+        "isAnonymous",
+        "authorName",
+        "comment",
+        "language",
+        "isPublic",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/feedback_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/FeedbackReport" },
+      "description": "Public community safety reports, star ratings, and filter feedback for DN-X1600 CFW v3.1."
+    }
+  }
+}
