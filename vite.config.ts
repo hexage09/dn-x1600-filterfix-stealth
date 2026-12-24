@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: './',
+    base: process.env.GITHUB_PAGES === 'true' ? '/dn-x1600-filterfix-stealth/' : './',
     plugins: [
       react(),
       tailwindcss(),
