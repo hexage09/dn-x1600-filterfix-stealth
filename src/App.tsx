@@ -15,7 +15,8 @@ import { VersionsSection } from './components/VersionsSection';
 import { SUPPORTED_LOCALES, TRANSLATIONS, type Locale } from './i18n/translations';
 import { normalizePatchManifest, type PatchManifest } from './utils/patchEngine';
 
-const HERO_IMAGE_PATH = './src/assets/images/dn_x1600_console_hero_1798090244986.jpg';
+const BASE_URL = import.meta.env.BASE_URL || './';
+const HERO_IMAGE_PATH = `${BASE_URL}src/assets/images/dn_x1600_console_hero_1798090244986.jpg`;
 
 const VALID_LOCALE_SET = new Set<string>(SUPPORTED_LOCALES.map((l) => l.code));
 
@@ -70,17 +71,24 @@ export default function App() {
         return;
       }
 
-      try {
-        const res = await fetch('./patches_v31.json', { cache: 'no-store' });
-        if (!res.ok) return;
-        const json = await res.json();
-        const normalized = normalizePatchManifest(json);
-        if (active && normalized) {
-          setManifest(normalized);
-          setManifestSource('auto');
+      const candidateUrls = Array.from(
+        new Set([`${BASE_URL}patches_v31.json`, './patches_v31.json']),
+      );
+
+      for (const url of candidateUrls) {
+        try {
+          const res = await fetch(url, { cache: 'no-store' });
+          if (!res.ok) continue;
+          const json = await res.json();
+          const normalized = normalizePatchManifest(json);
+          if (active && normalized) {
+            setManifest(normalized);
+            setManifestSource('auto');
+            return;
+          }
+        } catch {
+          // try next candidate URL
         }
-      } catch {
-        // patches_v31.json not yet placed in public root — user can build/load via UI
       }
     }
     autoLoadPatches();
@@ -310,6 +318,7 @@ export default function App() {
           {/* 02: Official Download Link + Local Browser Patcher */}
           <PatcherSection
             t={t}
+            lang={lang}
             manifest={manifest}
             manifestSource={manifestSource}
             onManifestLoaded={(m, src) => {

@@ -22,6 +22,7 @@ export interface FilterCharacter {
 export const OFFICIAL_DENON_DOWNLOADS_URL = 'https://www.denondj.com/downloads.html';
 export const WHATMEANSGITHUB_X1600_URL = 'https://whatmeansgithub.github.io/DN-X1700/x1600/';
 export const WHATMEANSGITHUB_REPO_URL = 'https://github.com/WhatMeansGithub/DN-X1700';
+export const WHATMEANSGITHUB_README_URL = 'https://github.com/WhatMeansGithub/DN-X1700#readme';
 
 export const VARIANT_SPECS: Record<VariantKey, VariantSpec> = {
   A: {

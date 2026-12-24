@@ -1,12 +1,16 @@
 import React, { useRef, useState } from 'react';
 import {
   AlertCircle,
+  AlertTriangle,
+  ArrowDown,
   CheckCircle2,
   Cpu,
   Download,
   ExternalLink,
   FileArchive,
   FileJson,
+  HardDriveDownload,
+  Laptop,
   Loader2,
   RotateCcw,
   ShieldCheck,
@@ -15,10 +19,12 @@ import {
 import {
   OFFICIAL_DENON_DOWNLOADS_URL,
   VARIANT_SPECS,
+  WHATMEANSGITHUB_README_URL,
   WHATMEANSGITHUB_X1600_URL,
   type VariantKey,
 } from '../data/firmwareMeta';
-import type { TranslationDictionary } from '../i18n/translations';
+import { FLASH_GUIDE_TRANSLATIONS } from '../i18n/flashGuideTranslations';
+import type { Locale, TranslationDictionary } from '../i18n/translations';
 import {
   applyPatchToBase,
   extractFirmwareInput,
@@ -29,6 +35,7 @@ import {
 
 interface PatcherSectionProps {
   t: TranslationDictionary;
+  lang: Locale;
   manifest: PatchManifest | null;
   manifestSource: 'auto' | 'manual' | 'studio' | null;
   onManifestLoaded: (manifest: PatchManifest, source: 'manual' | 'studio') => void;
@@ -48,14 +55,32 @@ interface PatchResult {
   fromZip: boolean;
 }
 
+function renderWithFirmwareNameHighlight(text: string): React.ReactNode {
+  const token = 'X1600FW.BIN';
+  if (!text.includes(token)) return text;
+  const parts = text.split(token);
+  return parts.map((part, idx) => (
+    <React.Fragment key={idx}>
+      {part}
+      {idx < parts.length - 1 && (
+        <strong className="font-mono font-extrabold text-rose-400 text-base sm:text-lg tracking-wide mx-0.5 align-baseline">
+          {token}
+        </strong>
+      )}
+    </React.Fragment>
+  ));
+}
+
 export function PatcherSection({
   t,
+  lang,
   manifest,
   manifestSource,
   onManifestLoaded,
   onOpenEasterEgg,
 }: PatcherSectionProps) {
   const { patcher, versions } = t;
+  const guide = FLASH_GUIDE_TRANSLATIONS[lang];
   const [selectedVariant, setSelectedVariant] = useState<VariantKey>('B');
   const [isDragging, setIsDragging] = useState(false);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -225,18 +250,22 @@ export function PatcherSection({
               : 'border-amber-500/35 bg-amber-950/15'
           }`}
         >
-          <div className="flex items-start sm:items-center gap-3">
+          <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
             {manifest ? (
               <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5 sm:mt-0" />
             ) : (
               <FileJson className="w-5 h-5 text-amber-400 shrink-0 mt-0.5 sm:mt-0" />
             )}
-            <div className="space-y-0.5">
-              <p className={`text-sm font-semibold ${manifest ? 'text-emerald-200' : 'text-amber-200'}`}>
+            <div className="space-y-0.5 min-w-0 flex-1">
+              <p
+                className={`text-sm font-semibold break-words ${
+                  manifest ? 'text-emerald-200' : 'text-amber-200'
+                }`}
+              >
                 {manifest ? patcher.patchStatusReady : patcher.patchStatusMissing}
                 {manifestSource === 'studio' ? ' (Live Studio)' : ''}
               </p>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-400 break-words">
                 {manifest
                   ? `Base SHA-256: ${manifest.baseRom.sha256.slice(0, 16)}… · Variants: ${Object.keys(manifest.variants).join(' / ')}`
                   : patcher.patchOpenStudioHint}
@@ -446,8 +475,8 @@ export function PatcherSection({
             {errorMsg && (
               <div className="rounded-xl border border-rose-500/45 bg-rose-950/25 p-4 flex items-start gap-3 text-sm text-rose-200">
                 <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
-                <div className="space-y-1">
-                  <p className="leading-relaxed">{errorMsg}</p>
+                <div className="space-y-1 min-w-0 flex-1">
+                  <p className="leading-relaxed break-words">{errorMsg}</p>
                 </div>
               </div>
             )}
@@ -500,13 +529,157 @@ export function PatcherSection({
                     <span>{patcher.resetBtn}</span>
                   </button>
                 </div>
+
+                {/* Shown ONLY after patching succeeds: Rename to X1600FW.BIN & Jump to Guide */}
+                <a
+                  href="#flash-guide"
+                  className="block rounded-lg border border-rose-500/45 bg-rose-950/25 hover:bg-rose-950/40 px-4 py-3.5 transition-colors group"
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <p className="text-sm font-semibold text-white leading-relaxed break-words">
+                      {renderWithFirmwareNameHighlight(guide.postPatchRenameLinkText)}
+                    </p>
+                    <span className="inline-flex items-center gap-1 text-xs font-mono font-semibold text-rose-300 group-hover:text-rose-200 shrink-0">
+                      <span>{guide.postPatchRenameJumpHint}</span>
+                      <ArrowDown className="w-3.5 h-3.5 shrink-0" />
+                    </span>
+                  </div>
+                </a>
               </div>
             )}
 
             <p className="text-xs text-slate-400 leading-relaxed">{patcher.noRomNotice}</p>
           </div>
         </div>
+
+        {/* Denon Updater Flashing Guide, Mac Setup & Troubleshooting (Attributed to whatmeansgithub) */}
+        <div
+          id="flash-guide"
+          className="scroll-mt-24 rounded-2xl border border-blue-500/35 bg-[#0C1423] p-6 md:p-8 space-y-7"
+        >
+          {/* Pre-Flash Brick Warning + Resilient Bootloader & Clean Media Prep (Above Flash Title) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 pb-6 border-b border-slate-800/90">
+            {/* Risk & Disclaimer Card */}
+            <div className="lg:col-span-7 rounded-xl border border-rose-500/45 bg-rose-950/20 p-5 space-y-3 min-w-0">
+              <div className="flex items-start gap-2.5 text-rose-300">
+                <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5 text-rose-400" />
+                <h4 className="text-base sm:text-lg font-bold text-rose-100 leading-snug break-words">
+                  {guide.preFlashWarningTitle}
+                </h4>
+              </div>
+              <p className="text-xs sm:text-sm text-rose-100/90 leading-relaxed break-words">
+                {guide.preFlashDisclaimer}
+              </p>
+              <ul className="space-y-2 pt-1 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                {guide.preFlashRiskBullets.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5 min-w-0">
+                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-rose-400 shrink-0" />
+                    <span className="min-w-0 flex-1 break-words">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Bootloader Resilience + Official Backup + Clean Media Prep Card */}
+            <div className="lg:col-span-5 rounded-xl border border-emerald-500/35 bg-emerald-950/15 p-5 space-y-3.5 min-w-0">
+              <div className="flex items-center gap-2 text-emerald-300">
+                <ShieldCheck className="w-5 h-5 shrink-0 text-emerald-400" />
+                <h4 className="text-base font-bold text-emerald-100 break-words">
+                  {guide.preFlashPrepTitle}
+                </h4>
+              </div>
+
+              <div className="space-y-1.5 rounded-lg border border-emerald-500/25 bg-[#07131A] p-3.5">
+                <p className="text-xs sm:text-sm font-bold text-emerald-200 break-words">
+                  {guide.preFlashBootloaderTitle}
+                </p>
+                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed break-words">
+                  {renderWithFirmwareNameHighlight(guide.preFlashBootloaderBody)}
+                </p>
+              </div>
+
+              <div className="space-y-1.5 rounded-lg border border-cyan-500/25 bg-[#07111C] p-3.5">
+                <p className="text-xs sm:text-sm font-bold text-cyan-200 break-words">
+                  {guide.preFlashMediaTitle}
+                </p>
+                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed break-words">
+                  {guide.preFlashMediaBody}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-2.5">
+            <div className="flex items-center gap-2 text-cyan-300 font-mono text-xs">
+              <HardDriveDownload className="w-4 h-4 shrink-0" />
+              <span className="break-words">{guide.sectionKicker}</span>
+            </div>
+            <h3 className="text-2xl md:text-3xl font-bold text-white break-words">
+              {guide.sectionTitle}
+            </h3>
+            <p className="text-xs sm:text-sm text-blue-200/90 leading-relaxed max-w-4xl break-words">
+              {guide.attributionNote}
+            </p>
+          </div>
+
+          {/* Numbered Hardware Flashing Steps */}
+          <ol className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {guide.steps.map((stepText, idx) => (
+              <li
+                key={idx}
+                className="rounded-xl border border-slate-800 bg-[#080E1A] p-4 sm:p-5 flex items-start gap-3.5 min-w-0"
+              >
+                <span className="shrink-0 w-7 h-7 rounded-lg bg-blue-600/25 border border-blue-500/40 font-mono text-xs font-bold text-cyan-300 flex items-center justify-center tabular-nums">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <p className="text-sm text-slate-200 leading-relaxed min-w-0 flex-1 break-words">
+                  {renderWithFirmwareNameHighlight(stepText)}
+                </p>
+              </li>
+            ))}
+          </ol>
+
+          {/* Mac Setup + Troubleshooting Split */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            {/* Mac Setup */}
+            <div className="rounded-xl border border-cyan-500/35 bg-[#081320] p-5 space-y-2.5 min-w-0">
+              <div className="flex items-center gap-2 text-cyan-300">
+                <Laptop className="w-4 h-4 shrink-0" />
+                <h4 className="text-base font-bold text-white break-words">{guide.macSetupTitle}</h4>
+              </div>
+              <p className="text-sm text-slate-200 leading-relaxed break-words">
+                {guide.macSetupBody}
+              </p>
+            </div>
+
+            {/* Troubleshooting & whatmeansgithub README Link */}
+            <div className="rounded-xl border border-rose-500/40 bg-[#150D16] p-5 space-y-3.5 min-w-0">
+              <div className="flex items-center gap-2 text-rose-300">
+                <AlertTriangle className="w-4 h-4 shrink-0" />
+                <h4 className="text-base font-bold text-rose-200 break-words">
+                  {guide.troubleshootTitle}
+                </h4>
+              </div>
+              <p className="text-sm text-slate-200 leading-relaxed break-words">
+                {renderWithFirmwareNameHighlight(guide.troubleshootBodyBeforeLink)}
+              </p>
+              <div className="pt-1 space-y-1.5">
+                <a
+                  href={WHATMEANSGITHUB_README_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-blue-400/45 bg-blue-600/20 hover:bg-blue-600/35 text-blue-100 text-xs sm:text-sm font-semibold transition-colors text-center break-words"
+                >
+                  <span className="break-words">{guide.readmeLinkLabel}</span>
+                  <ExternalLink className="w-4 h-4 shrink-0" />
+                </a>
+                <p className="text-[11px] text-slate-400 break-words">{guide.readmeLinkSubnote}</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
+
