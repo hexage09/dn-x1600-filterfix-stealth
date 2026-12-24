@@ -22,7 +22,7 @@ import type { TranslationDictionary } from '../i18n/translations';
 import {
   applyPatchToBase,
   extractFirmwareInput,
-  isValidPatchManifest,
+  normalizePatchManifest,
   triggerFileDownload,
   type PatchManifest,
 } from '../utils/patchEngine';
@@ -95,11 +95,12 @@ export function PatcherSection({
     try {
       const text = await file.text();
       const parsed = JSON.parse(text);
-      if (!isValidPatchManifest(parsed)) {
+      const normalized = normalizePatchManifest(parsed);
+      if (!normalized) {
         setErrorMsg(patcher.errors.generic);
         return;
       }
-      onManifestLoaded(parsed, 'manual');
+      onManifestLoaded(normalized, 'manual');
       setErrorMsg(null);
     } catch {
       setErrorMsg(patcher.errors.generic);

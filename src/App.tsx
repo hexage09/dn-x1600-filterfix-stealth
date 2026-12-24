@@ -13,7 +13,7 @@ import { PatcherSection } from './components/PatcherSection';
 import { SafetySection } from './components/SafetySection';
 import { VersionsSection } from './components/VersionsSection';
 import { SUPPORTED_LOCALES, TRANSLATIONS, type Locale } from './i18n/translations';
-import { isValidPatchManifest, type PatchManifest } from './utils/patchEngine';
+import { normalizePatchManifest, type PatchManifest } from './utils/patchEngine';
 
 const HERO_IMAGE_PATH = './src/assets/images/dn_x1600_console_hero_1798090244986.jpg';
 
@@ -61,9 +61,10 @@ export default function App() {
   useEffect(() => {
     let active = true;
     async function autoLoadPatches() {
-      if (window.__DNX1600_PATCHES_V31__ && isValidPatchManifest(window.__DNX1600_PATCHES_V31__)) {
+      const preloaded = normalizePatchManifest(window.__DNX1600_PATCHES_V31__);
+      if (preloaded) {
         if (active) {
-          setManifest(window.__DNX1600_PATCHES_V31__);
+          setManifest(preloaded);
           setManifestSource('auto');
         }
         return;
@@ -73,8 +74,9 @@ export default function App() {
         const res = await fetch('./patches_v31.json', { cache: 'no-store' });
         if (!res.ok) return;
         const json = await res.json();
-        if (active && isValidPatchManifest(json)) {
-          setManifest(json);
+        const normalized = normalizePatchManifest(json);
+        if (active && normalized) {
+          setManifest(normalized);
           setManifestSource('auto');
         }
       } catch {

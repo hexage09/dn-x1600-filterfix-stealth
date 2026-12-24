@@ -357,6 +357,18 @@ export async function applyPatchToBase(
   };
 }
 
+export function hexToUint8(hex: string): Uint8Array {
+  const clean = hex.replace(/^0x/i, '').replace(/\s+/g, '');
+  if (clean.length % 2 !== 0) {
+    throw new Error('Invalid hex byte string length in patch chunk.');
+  }
+  const out = new Uint8Array(clean.length / 2);
+  for (let i = 0; i < out.length; i++) {
+    out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
+  }
+  return out;
+}
+
 export function isValidPatchManifest(obj: unknown): obj is PatchManifest {
   if (!obj || typeof obj !== 'object') return false;
   const candidate = obj as Partial<PatchManifest>;
@@ -368,6 +380,86 @@ export function isValidPatchManifest(obj: unknown): obj is PatchManifest {
       candidate.variants &&
       typeof candidate.variants === 'object',
   );
+}
+
+interface LegacyAntigravityBuild {
+  id?: string;
+  filename?: string;
+  outputSha256?: string;
+  totalPatchedBytes?: number;
+  chunks?: [string | number, string][];
+}
+
+interface LegacyAntigravityManifest {
+  device?: string;
+  baseFirmware?: string;
+  baseSize?: number;
+  baseSha256?: string;
+  builds?: LegacyAntigravityBuild[];
+}
+
+export function normalizePatchManifest(raw: unknown): PatchManifest | null {
+  if (isValidPatchManifest(raw)) {
+    return raw;
+  }
+
+  if (!raw || typeof raw !== 'object') return null;
+  const legacy = raw as LegacyAntigravityManifest;
+  if (
+    typeof legacy.baseSize !== 'number' ||
+    typeof legacy.baseSha256 !== 'string' ||
+    !Array.isArray(legacy.builds)
+  ) {
+    return null;
+  }
+
+  const variants: Partial<Record<VariantKey, PatchVariantEntry>> = {};
+
+  for (const b of legacy.builds) {
+    const idText = `${b.id || ''} ${b.filename || ''}`;
+    let key: VariantKey | null = null;
+    if (/v3\.1A|3\.1A/i.test(idText)) key = 'A';
+    else if (/v3\.1B|3\.1B/i.test(idText)) key = 'B';
+    else if (/v3\.1C|3\.1C/i.test(idText)) key = 'C';
+    if (!key || !Array.isArray(b.chunks)) continue;
+
+    const convertedChunks: PatchChunk[] = b.chunks.map(([off, hexData]) => {
+      const offset = typeof off === 'number' ? off : parseInt(String(off), 16);
+      const bytes = hexToUint8(String(hexData));
+      return {
+        offset,
+        data: uint8ToBase64(bytes),
+      };
+    });
+
+    const spec = VARIANT_SPECS[key];
+    variants[key] = {
+      variant: key,
+      romFileName: b.filename || spec.romFileName,
+      oledDisplay: spec.oledDisplay,
+      expectedSha256: (b.outputSha256 || spec.sha256).toUpperCase(),
+      expectedSize: legacy.baseSize,
+      changedBytes: typeof b.totalPatchedBytes === 'number' ? b.totalPatchedBytes : 0,
+      checksum32LE: '0xFFFFFFFF',
+      chunks: convertedChunks,
+    };
+  }
+
+  if (Object.keys(variants).length === 0) {
+    return null;
+  }
+
+  return {
+    schemaVersion: 'dn-x1600-cfw-v3.1-normalized',
+    generator: 'Antigravity / DN-X1600 CFW Compatible Manifest',
+    createdAt: new Date().toISOString(),
+    baseRom: {
+      size: legacy.baseSize,
+      sha256: legacy.baseSha256.toUpperCase(),
+      fileName: legacy.baseFirmware,
+    },
+    variants,
+  };
 }
 
 export function triggerFileDownload(blob: Blob, filename: string) {
