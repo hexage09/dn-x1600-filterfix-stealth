@@ -16,7 +16,7 @@ import { SUPPORTED_LOCALES, TRANSLATIONS, type Locale } from './i18n/translation
 import { normalizePatchManifest, type PatchManifest } from './utils/patchEngine';
 
 const BASE_URL = import.meta.env.BASE_URL || './';
-const HERO_IMAGE_PATH = `${BASE_URL}src/assets/images/dn_x1600_console_hero_1798090244986.jpg`;
+const HERO_IMAGE_PATH = `${BASE_URL}src/assets/images/dn_x1600_popart_hero_1798099980852.jpg`;
 
 const VALID_LOCALE_SET = new Set<string>(SUPPORTED_LOCALES.map((l) => l.code));
 
@@ -251,26 +251,28 @@ export default function App() {
                 </div>
 
                 {/* Right Hardware Visual Column */}
-                <div className="lg:col-span-5">
-                  <div className="relative rounded-2xl overflow-hidden border border-blue-500/30 bg-[#0D1628] h-72 sm:h-80 lg:h-full min-h-[290px]">
-                    {!heroImgError ? (
-                      <img
-                        src={HERO_IMAGE_PATH}
-                        alt="Denon DN-X1600 inspired dark brushed aluminum DJ mixer with cobalt blue LEDs and cyan VFD display"
-                        referrerPolicy="no-referrer"
-                        onError={() => setHeroImgError(true)}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#0A1529] via-[#0B1220] to-[#060A12]">
-                        <Sliders className="w-10 h-10 text-cyan-400 mb-3" />
-                        <p className="font-mono text-sm text-cyan-300">DENON DN-X1600</p>
-                        <p className="font-mono text-xs text-slate-400 mt-1">
-                          &lt;&lt;HACK OR NOTHING&gt;&gt; v3.1
-                        </p>
-                      </div>
-                    )}
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#060A12]/95 via-[#060A12]/60 to-transparent p-5">
+                <div className="lg:col-span-5 flex items-stretch">
+                  <div className="w-full max-w-[440px] mx-auto lg:max-w-none flex flex-col rounded-2xl overflow-hidden border border-blue-500/35 bg-[#0A1120] shadow-2xl shadow-blue-950/30">
+                    <div className="relative flex-1 aspect-[2/3] w-full overflow-hidden bg-[#0D1628]">
+                      {!heroImgError ? (
+                        <img
+                          src={HERO_IMAGE_PATH}
+                          alt="Pop-art comic illustration of the Denon DN-X1600 DJ mixer displaying Filter Holic (～'ω' )～ on its VFD screen"
+                          referrerPolicy="no-referrer"
+                          onError={() => setHeroImgError(true)}
+                          className="w-full h-full object-cover object-center"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#0A1529] via-[#0B1220] to-[#060A12]">
+                          <Sliders className="w-10 h-10 text-cyan-400 mb-3" />
+                          <p className="font-mono text-sm text-cyan-300">DENON DN-X1600</p>
+                          <p className="font-mono text-xs text-slate-400 mt-1">
+                            Filter Holic(～&apos;ω&apos;　)～
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                    <div className="border-t border-blue-500/25 bg-[#070D18] px-5 py-3.5 shrink-0">
                       <p className="font-mono text-xs text-cyan-300 tracking-wide">
                         DN-X1600 · 16-YEAR HARDWARE TRIBUTE
                       </p>
