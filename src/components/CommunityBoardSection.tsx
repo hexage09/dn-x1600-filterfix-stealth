@@ -24,7 +24,7 @@ import {
   UserCheck,
   UserX,
 } from 'lucide-react';
-import { FILTER_CHARACTERS, QUICK_EMOJIS, type VariantKey } from '../data/firmwareMeta';
+import { FILTER_CHARACTERS, QUICK_EMOJIS } from '../data/firmwareMeta';
 import {
   auth,
   db,
@@ -35,12 +35,20 @@ import {
 } from '../firebase';
 import type { Locale, TranslationDictionary } from '../i18n/translations';
 
+type ReviewVersionKey = '3.4A' | '3.4B' | '3.4C';
+type ReviewFilterKey = 'ALL' | '3.4A' | '3.4B' | '3.4C';
 type SafetyStatus = 'safe' | 'minor_issue' | 'danger_crash';
 type PlatformChoice = 'Windows' | 'macOS' | 'Linux' | 'Other';
 
+const V34_VERSIONS = new Set<string>(['3.4A', '3.4B', '3.4C']);
+
+function formatReviewVersion(v: string): string {
+  return V34_VERSIONS.has(v) ? `v${v}` : v;
+}
+
 interface FeedbackReportDoc {
   id: string;
-  version: VariantKey;
+  version: ReviewVersionKey;
   rating: number;
   safetyStatus: SafetyStatus;
   favoriteFilter: string;
@@ -69,13 +77,13 @@ export function CommunityBoardSection({ t, lang }: CommunityBoardSectionProps) {
   const [user, setUser] = useState<User | null>(null);
 
   // Filters for list
-  const [filterVersion, setFilterVersion] = useState<'ALL' | VariantKey>('ALL');
+  const [filterVersion, setFilterVersion] = useState<ReviewFilterKey>('ALL');
   const [filterSafety, setFilterSafety] = useState<'ALL' | SafetyStatus>('ALL');
 
   // Form states
   const [isAnonymous, setIsAnonymous] = useState(true);
   const [authorHandle, setAuthorHandle] = useState('');
-  const [version, setVersion] = useState<VariantKey>('B');
+  const [version, setVersion] = useState<ReviewVersionKey>('3.4B');
   const [rating, setRating] = useState<number>(5);
   const [safetyStatus, setSafetyStatus] = useState<SafetyStatus>('safe');
   const [favoriteFilter, setFavoriteFilter] = useState<string>('');
@@ -103,10 +111,12 @@ export function CommunityBoardSection({ t, lang }: CommunityBoardSectionProps) {
     const unsub = onSnapshot(
       q,
       (snap) => {
-        const list: FeedbackReportDoc[] = snap.docs.map((d) => ({
-          id: d.id,
-          ...(d.data() as Omit<FeedbackReportDoc, 'id'>),
-        }));
+        const list: FeedbackReportDoc[] = snap.docs
+          .map((d) => ({
+            id: d.id,
+            ...(d.data() as Omit<FeedbackReportDoc, 'id'>),
+          }))
+          .filter((item) => V34_VERSIONS.has(item.version));
         list.sort((a, b) => {
           const aSec = a.createdAt?.seconds ?? Number.MAX_SAFE_INTEGER;
           const bSec = b.createdAt?.seconds ?? Number.MAX_SAFE_INTEGER;
@@ -138,7 +148,9 @@ export function CommunityBoardSection({ t, lang }: CommunityBoardSectionProps) {
 
   const filteredReports = useMemo(() => {
     return reports.filter((r) => {
-      if (filterVersion !== 'ALL' && r.version !== filterVersion) return false;
+      if (filterVersion !== 'ALL' && r.version !== filterVersion) {
+        return false;
+      }
       if (filterSafety !== 'ALL' && r.safetyStatus !== filterSafety) return false;
       return true;
     });
@@ -356,22 +368,22 @@ export function CommunityBoardSection({ t, lang }: CommunityBoardSectionProps) {
                   {board.versionLabel}
                 </label>
                 <div className="grid grid-cols-3 gap-1.5">
-                  {(['A', 'B', 'C'] as const).map((v) => (
+                  {(['3.4A', '3.4B', '3.4C'] as const).map((v) => (
                     <button
                       key={v}
                       type="button"
                       onClick={() => setVersion(v)}
-                      className={`py-2 rounded-lg border font-mono text-xs font-bold transition-colors cursor-pointer ${
+                      className={`py-2.5 rounded-lg border font-mono text-xs font-bold transition-colors cursor-pointer ${
                         version === v
-                          ? v === 'A'
+                          ? v === '3.4A'
                             ? 'border-rose-400 bg-rose-950/35 text-rose-200'
-                            : v === 'B'
+                            : v === '3.4B'
                             ? 'border-cyan-400 bg-cyan-950/35 text-cyan-200'
                             : 'border-amber-400 bg-amber-950/35 text-amber-200'
-                          : 'border-slate-800 bg-[#0A101B] text-slate-400 hover:text-white'
+                          : 'border-slate-700 bg-[#0A101B] text-slate-300 hover:text-white'
                       }`}
                     >
-                      v3.1{v}
+                      v{v}
                     </button>
                   ))}
                 </div>
@@ -542,19 +554,26 @@ export function CommunityBoardSection({ t, lang }: CommunityBoardSectionProps) {
           <div className="lg:col-span-7 space-y-5">
             {/* Filter Controls */}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-1 p-1 rounded-lg bg-[#0F1624] border border-slate-800">
-                {(['ALL', 'A', 'B', 'C'] as const).map((v) => (
+              <div className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-[#0F1624] border border-slate-800">
+                {(
+                  [
+                    ['ALL', board.filterAllVersions],
+                    ['3.4A', 'v3.4A'],
+                    ['3.4B', 'v3.4B'],
+                    ['3.4C', 'v3.4C'],
+                  ] as const
+                ).map(([v, lbl]) => (
                   <button
                     key={v}
                     type="button"
                     onClick={() => setFilterVersion(v)}
-                    className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                    className={`px-2.5 py-1.5 rounded-md text-xs font-mono font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                       filterVersion === v
                         ? 'bg-blue-600 text-white'
                         : 'text-slate-400 hover:text-slate-200'
                     }`}
                   >
-                    {v === 'ALL' ? board.filterAllVersions : `v3.1${v}`}
+                    {lbl}
                   </button>
                 ))}
               </div>
@@ -623,7 +642,9 @@ export function CommunityBoardSection({ t, lang }: CommunityBoardSectionProps) {
                             <span className="text-cyan-300 font-mono">· {board.verifiedBadge}</span>
                           )}
                           <span className="text-slate-500">·</span>
-                          <span className="font-mono font-bold text-blue-300">v3.1{r.version}</span>
+                          <span className="font-mono font-bold text-cyan-300">
+                            {formatReviewVersion(r.version)}
+                          </span>
                           <span className="text-slate-500">·</span>
                           <span className="font-mono text-slate-400">{r.platform}</span>
                           {r.favoriteFilter && (

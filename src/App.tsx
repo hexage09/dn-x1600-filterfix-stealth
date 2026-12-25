@@ -35,7 +35,7 @@ function getInitialLocale(): Locale {
 
 declare global {
   interface Window {
-    __DNX1600_PATCHES_V31__?: unknown;
+    __DNX1600_PATCHES_V34__?: unknown;
   }
 }
 
@@ -63,7 +63,7 @@ export default function App() {
   useEffect(() => {
     let active = true;
     async function autoLoadPatches() {
-      const preloaded = normalizePatchManifest(window.__DNX1600_PATCHES_V31__);
+      const preloaded = normalizePatchManifest(window.__DNX1600_PATCHES_V34__);
       if (preloaded) {
         if (active) {
           setManifest(preloaded);
@@ -73,7 +73,7 @@ export default function App() {
       }
 
       const candidateUrls = Array.from(
-        new Set([`${BASE_URL}patches_v31.json`, './patches_v31.json']),
+        new Set([`${BASE_URL}patches_v34.json`, './patches_v34.json']),
       );
 
       for (const url of candidateUrls) {
@@ -334,8 +334,8 @@ export default function App() {
             onOpenEasterEgg={handleOpenEasterEggAndScroll}
           />
 
-          {/* 03: 24 Filter Variations + 8-Bit Spirit + v3.1 Dev Tuning Notes */}
-          <FilterShowcaseSection t={t} />
+          {/* 03: 24 Filter Variations + 8-Bit Spirit + Tuning Notes + Collapsible DSP Specs */}
+          <FilterShowcaseSection t={t} lang={lang} />
 
           {/* 04: Version Comparison (A/B/C) + Official SHA-256 Hashes */}
           <VersionsSection t={t} />

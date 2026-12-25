@@ -2,13 +2,13 @@
   "entities": {
     "FeedbackReport": {
       "title": "FeedbackReport",
-      "description": "Community safety report and star rating for Denon DN-X1600 CFW v3.1 (A/B/C).",
+      "description": "Community safety report and star rating for Denon DN-X1600 CFW v3.4 (A/B/C).",
       "type": "object",
       "properties": {
         "version": {
           "type": "string",
-          "enum": ["A", "B", "C"],
-          "description": "Tested firmware build variant."
+          "enum": ["3.4A", "3.4B", "3.4C"],
+          "description": "Tested firmware build variant (3.4A, 3.4B, or 3.4C)."
         },
         "rating": {
           "type": "number",
@@ -83,7 +83,7 @@
   "firestore": {
     "/feedback_reports/{reportId}": {
       "schema": { "$ref": "#/entities/FeedbackReport" },
-      "description": "Public community safety reports, star ratings, and filter feedback for DN-X1600 CFW v3.1."
+      "description": "Public community safety reports, star ratings, and filter feedback for DN-X1600 CFW v3.4."
     }
   }
 }

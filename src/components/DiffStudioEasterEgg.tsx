@@ -82,7 +82,7 @@ export function DiffStudioEasterEgg({
       }
 
       const manifest: PatchManifest = {
-        schemaVersion: 'dn-x1600-cfw-v3.1-chunked',
+        schemaVersion: 'dn-x1600-cfw-v3.4-chunked',
         generator: 'DN-X1600 CFW Service Mode Diff Studio',
         createdAt: new Date().toISOString(),
         baseRom: {
@@ -106,18 +106,18 @@ export function DiffStudioEasterEgg({
     const jsonText = JSON.stringify(builtManifest, null, 2);
     triggerFileDownload(
       new Blob([jsonText], { type: 'application/json;charset=utf-8' }),
-      'patches_v31.json',
+      'patches_v34.json',
     );
   };
 
   const handleDownloadJs = () => {
     if (!builtManifest) return;
-    const jsText = `// Auto-generated local file:// wrapper for DN-X1600 CFW v3.1\nwindow.__DNX1600_PATCHES_V31__ = ${JSON.stringify(
+    const jsText = `// Auto-generated local file:// wrapper for DN-X1600 CFW v3.4\nwindow.__DNX1600_PATCHES_V34__ = ${JSON.stringify(
       builtManifest,
     )};\n`;
     triggerFileDownload(
       new Blob([jsText], { type: 'application/javascript;charset=utf-8' }),
-      'patches_v31.js',
+      'patches_v34.js',
     );
   };
 
@@ -221,7 +221,7 @@ export function DiffStudioEasterEgg({
                     onChange={(e) => handleVariantFile(k, e.target.files?.[0] || null)}
                     className="hidden"
                   />
-                  <span className="font-mono text-xs font-bold block">v3.1{k}.</span>
+                  <span className="font-mono text-xs font-bold block">v3.4{k}</span>
                   <span className="text-[11px] font-mono text-slate-300 block truncate mt-1">
                     {f ? f.name : VARIANT_SPECS[k].romFileName.slice(0, 18) + '…'}
                   </span>
@@ -276,7 +276,7 @@ export function DiffStudioEasterEgg({
                 className="rounded-lg border border-slate-800 bg-[#0B1424] p-4 space-y-2 text-xs font-mono"
               >
                 <div className="flex items-center justify-between">
-                  <span className="font-bold text-white">v3.1{entry.variant}.</span>
+                  <span className="font-bold text-white">v3.4{entry.variant}</span>
                   <span className="text-emerald-300">{entry.checksum32LE}</span>
                 </div>
                 <div className="flex justify-between text-slate-400">

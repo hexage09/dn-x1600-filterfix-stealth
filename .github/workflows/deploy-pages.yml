@@ -37,14 +37,14 @@ jobs:
           GITHUB_PAGES: 'true'
         run: bun run build
 
-      - name: Verify build output and patches_v31.json
+      - name: Verify build output and patches_v34.json
         run: |
           test -f dist/index.html
-          if [ -f public/patches_v31.json ]; then
-            test -f dist/patches_v31.json
-            echo "Verified: dist/patches_v31.json is included ($(wc -c < dist/patches_v31.json) bytes)"
+          if [ -f public/patches_v34.json ]; then
+            test -f dist/patches_v34.json
+            echo "Verified: dist/patches_v34.json is included ($(wc -c < dist/patches_v34.json) bytes)"
           else
-            echo "Warning: public/patches_v31.json was not found in repository"
+            echo "Warning: public/patches_v34.json was not found in repository"
           fi
 
       - name: Upload Pages artifact

@@ -418,9 +418,9 @@ export function normalizePatchManifest(raw: unknown): PatchManifest | null {
   for (const b of legacy.builds) {
     const idText = `${b.id || ''} ${b.filename || ''}`;
     let key: VariantKey | null = null;
-    if (/v3\.1A|3\.1A/i.test(idText)) key = 'A';
-    else if (/v3\.1B|3\.1B/i.test(idText)) key = 'B';
-    else if (/v3\.1C|3\.1C/i.test(idText)) key = 'C';
+    if (/v?3\.\d+A\b|v?3\.\d+A[._]/i.test(idText)) key = 'A';
+    else if (/v?3\.\d+B\b|v?3\.\d+B[._]/i.test(idText)) key = 'B';
+    else if (/v?3\.\d+C\b|v?3\.\d+C[._]/i.test(idText)) key = 'C';
     if (!key || !Array.isArray(b.chunks)) continue;
 
     const convertedChunks: PatchChunk[] = b.chunks.map(([off, hexData]) => {
@@ -450,7 +450,7 @@ export function normalizePatchManifest(raw: unknown): PatchManifest | null {
   }
 
   return {
-    schemaVersion: 'dn-x1600-cfw-v3.1-normalized',
+    schemaVersion: 'dn-x1600-cfw-v3.4-normalized',
     generator: 'Antigravity / DN-X1600 CFW Compatible Manifest',
     createdAt: new Date().toISOString(),
     baseRom: {

@@ -258,7 +258,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       board: 'Test Board',
     },
     hero: {
-      vfdLine1: '<<HACK OR NOTHING>> v3.1',
+      vfdLine1: '<<HACK OR NOTHING>> v3.4',
       vfdLine2: 'DENON DN-X1600 · 24 FILTERS · AUTO-BPM · MAC USB',
       headline: 'Rediscover the 16-year-old Denon DN-X1600 with your own ears.',
       subline:
@@ -276,7 +276,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         filtersLabel: 'Total Filters',
         filtersValue: '24 (12 × 2)',
         buildsLabel: 'Release Builds',
-        buildsValue: 'v3.1 A / B / C',
+        buildsValue: 'v3.4 A / B / C',
         statusLabel: 'Prototype Age',
         statusValue: '10 Days Old · Beta',
         usbLabel: 'USB Audio',
@@ -349,9 +349,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       dropHint: 'Drag & drop official DN-X1600 v2000 .zip or .bin here',
       dropSubhint: 'Accepts raw .zip directly (pure-JS auto unzip, SHA-256 & 32-bit LE checksum verification)',
       selectFileBtn: 'Choose File',
-      patchStatusReady: 'Patch definitions loaded (v3.1 A / B / C ready)',
+      patchStatusReady: 'Patch definitions loaded (v3.4 A / B / C ready)',
       patchStatusMissing: 'Patch JSON not loaded yet (generate via bottom Easter egg or load manually)',
-      patchLoadManualBtn: 'Load patches_v31.json',
+      patchLoadManualBtn: 'Load patches_v34.json',
       patchOpenStudioHint: 'Or build a fresh patch JSON using the hidden 2-file diff tool at the bottom',
       steps: {
         read: 'Reading file',
@@ -370,7 +370,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       resetBtn: 'Patch another file',
       errors: {
         noPatchData:
-          'patches_v31.json is not loaded yet. Place it in your repository public root, click "Load patches_v31.json" above, or generate it in the hidden 2-file diff builder at the bottom.',
+          'patches_v34.json is not loaded yet. Place it in your repository public root, click "Load patches_v34.json" above, or generate it in the hidden 2-file diff builder at the bottom.',
         zipNoBin: 'No DN-X1600 .bin firmware found inside that ZIP archive. Please verify it is the official v2000 package.',
         baseMismatch: 'Input file SHA-256 does not match the expected official DN-X1600 v2000 vanilla ROM.',
         sizeMismatch: 'Input ROM byte length does not match expected v2000 ROM size.',
@@ -385,21 +385,21 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       menuPathValue: 'Utility → Audio → ParaSet',
       normalTab: 'Normal (12)',
       isolatorTab: 'Isolator (12 · suffix i)',
-      normalSummary: 'Shared +2.2 dB output level. Retains musical continuity at knob extremes without cutting completely silent.',
+      normalSummary: 'Stock-relative bank gain (V_NormBoost = -0.04500f; XONE-style continuous sweep from 7 o’clock bypass vs Stock 12 o’clock split). Retains musical continuity at knob extremes without cutting completely silent.',
       isolatorSummary:
-        'Shared +2.6 dB level (+3.0 dB internal drive). Holds full body and shimmer up to 16:40, then glides smoothly to dead silence over the final 8 steps (16:40–17:00) via an S-curve fade. Supports i+i combos.',
+        'Stock-relative bank gain (V_IsoBoost = -0.04250f, mid-dip guard V_MidDGuard = 0.022f). Holds full body and shimmer up to 16:40 with calmer ear-friendly pressure, then glides smoothly to dead silence over the final 8 steps (16:40–17:00) via an S-curve fade. Supports i+i combos.',
       favoriteTag: 'Author Favorite (～\'ω\'　)～',
       favoriteNote: 'My personal favorites are ACID and TUBE—go discover which one speaks to you!',
       spiritTitle: 'Like an 8-bit manual: we leave room for your own discovery',
       spiritBody:
         'Because per-user custom filter editing could not be fitted in, we packed 12 sought-after characters into both Normal and Isolator modes. Remember 8-bit manuals—they gave you just enough to start and left the magic to exploration. Here are only a few tuning hints; trust your own ears.',
-      tuningTitle: 'v3.1 Filter Tuning Highlights (Dev Notes)',
+      tuningTitle: 'v3.4 Filter Tuning Highlights (Dev Notes)',
       tuningLead: 'A labor of love built with Antigravity—tuned for tactile knob feel and presence.',
       tuningItems: [
         {
           id: 'ISO',
           name: 'All 12 Isolators (...i)',
-          desc: 'Seamless +3.0 dB equivalent drive (1.0 + 0.41*env) so Isolators command the mix. Full energy stays alive until 16:40, followed by a delicate S-curve fade (u²(3-2u)) across the last 8 steps to 17:00.',
+          desc: 'Calibrated relative to Stock FW (V_IsoBoost = -0.04250f with 12 o’clock mid-dip guard V_MidDGuard = 0.022f). Full body stays alive until 16:40, followed by a delicate S-curve fade (u²(3-2u)) across the last 8 steps to 17:00.',
         },
         {
           id: 'DF303',
@@ -424,7 +424,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         {
           id: 'XONE',
           name: 'XONE1 · XONE2 / ACID · ECSTSY',
-          desc: 'XONE2 gets extra punch and energy; XONE1 preserves its balanced core with a touch more top-end edge. ACID & ECSTSY keep their beloved voices while gaining the +3 dB Isolator tail.',
+          desc: 'XONE2 balances forgiving punch; XONE1 preserves its cool, fatigue-free core (14% stagger). ACID & ECSTSY keep their beloved voices while benefiting from the Stock-relative Isolator sustain.',
         },
       ],
     },
@@ -437,7 +437,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         'Upgraded high-precision Auto-BPM counter',
         'whatmeansgithub Mac UAC 2.0 USB audio integration',
       ],
-      commonLevels: 'Common Filter Output Levels: Normal +2.2 dB · Isolator +2.6 dB',
+      commonLevels: 'Stock-Relative Bank Gain: Normal -0.04500f · Isolator -0.04250f · MidGuard +0.022f',
       tableHeaders: {
         variant: 'Build',
         summary: 'What Is Included',
@@ -508,11 +508,11 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       platformLabel: 'Host OS (USB / Flashing)',
       commentLabel: 'Experience, Hours Tested & Bug Notes (Emoji-Friendly)',
       commentPlaceholder:
-        'e.g. Tested v3.1B at low home volume for 2 hours—ACID i sounds awesome 🎧 Mac USB audio worked cleanly too 🍎',
+        'e.g. Tested v3.4B at low home volume for 2 hours—ACID i sounds awesome 🎧 Mac USB audio worked cleanly too 🍎',
       emojiHint: 'Quick-insert emoji:',
       submitBtn: 'Post Field Report',
       submittingBtn: 'Submitting...',
-      submitSuccess: 'Report published! Thank you for helping make v3.1 safer for everyone 🙏',
+      submitSuccess: 'Report published! Thank you for helping make v3.4 safer for everyone 🙏',
       submitError: 'Could not submit report. Please check your inputs and try again.',
       filterAllVersions: 'All Builds',
       filterAllSafety: 'All Statuses',
@@ -528,15 +528,15 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       closeBtn: 'Close Console',
       title: 'Hidden Engineer Room — 2-File Diff & Patch JSON Builder',
       subtitle:
-        'Nice catch! Compare your local vanilla v2000 .bin against your modded A/B/C .bin files entirely in the browser, export a fresh patches_v31.json, and hot-load it straight into the patcher above.',
+        'Nice catch! Compare your local vanilla v2000 .bin against your modded A/B/C .bin files entirely in the browser, export a fresh patches_v34.json, and hot-load it straight into the patcher above.',
       stepBase: '1. Official Vanilla Base ROM (base_vanilla.bin)',
       stepBaseHint: 'Select your unmodified Denon DN-X1600 v2000 .bin',
       stepVariants: '2. Modded CFW ROMs (Load any subset of A / B / C)',
-      stepVariantsHint: 'Drop or pick modded .bin files for v3.1A, v3.1B, and/or v3.1C',
+      stepVariantsHint: 'Drop or pick modded .bin files for v3.4A, v3.4B, and/or v3.4C',
       generateBtn: 'Compare All Bytes & Build Patch JSON',
       generatingBtn: 'Diffing binaries & computing SHA-256...',
-      downloadJsonBtn: 'Download patches_v31.json',
-      downloadJsBtn: 'Download patches_v31.js (local file:// wrapper)',
+      downloadJsonBtn: 'Download patches_v34.json',
+      downloadJsBtn: 'Download patches_v34.js (local file:// wrapper)',
       hotLoadBtn: 'Hot-Load into Patcher Above to Test Now',
       hotLoadedBadge: 'Loaded into live patcher!',
       summaryTitle: 'Diff Summary',
@@ -545,7 +545,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       checksumLabel: '32-bit LE Checksum',
       baseHashLabel: 'Vanilla Base SHA-256',
       deployGuide:
-        'Place the downloaded patches_v31.json inside your repository public/ folder (or next to index.html) so visitors automatically load your patch data.',
+        'Place the downloaded patches_v34.json inside your repository public/ folder (or next to index.html) so visitors automatically load your patch data.',
     },
     footer: {
       respectLine: 'Dedicated to the Denon DN-X1600 engineers of 16 years ago, whatmeansgithub, and hardware explorers everywhere.',
@@ -565,7 +565,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       board: '検証掲示板',
     },
     hero: {
-      vfdLine1: '<<HACK OR NOTHING>> v3.1',
+      vfdLine1: '<<HACK OR NOTHING>> v3.4',
       vfdLine2: 'DENON DN-X1600 · 24 FILTERS · AUTO-BPM · MAC USB',
       headline: '16年前の名機 DN-X1600 を、あなたの耳で再発見する。',
       subline:
@@ -582,7 +582,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         filtersLabel: 'フィルター総数',
         filtersValue: '24種 (12×2)',
         buildsLabel: '公開ビルド',
-        buildsValue: 'v3.1 A / B / C',
+        buildsValue: 'v3.4 A / B / C',
         statusLabel: 'プロトタイプ年齢',
         statusValue: '生後10日 · 要検証',
         usbLabel: 'USB オーディオ',
@@ -655,9 +655,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       dropHint: '公式 DN-X1600 v2000 の .zip または .bin をここにドラッグ＆ドロップ',
       dropSubhint: 'ZIP のまま投入OK（外部ライブラリ不要・ブラウザ内で自動解凍＆SHA-256検証）',
       selectFileBtn: 'ファイルを選択',
-      patchStatusReady: 'パッチ定義読み込み済み（v3.1 A/B/C 対応）',
+      patchStatusReady: 'パッチ定義読み込み済み（v3.4 A/B/C 対応）',
       patchStatusMissing: 'パッチ定義 JSON 未配置（下の隠しツールで生成 or 手動読み込みしてください）',
-      patchLoadManualBtn: 'patches_v31.json を読み込む',
+      patchLoadManualBtn: 'patches_v34.json を読み込む',
       patchOpenStudioHint: '最下部の隠しエンジニアツールから 2ファイル比較で生成できます',
       steps: {
         read: 'ファイル読込',
@@ -676,7 +676,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       resetBtn: '別のファイルを処理する',
       errors: {
         noPatchData:
-          'patches_v31.json がまだ読み込まれていません。リポジトリの public/ フォルダに配置するか、上の「patches_v31.json を読み込む」ボタン、またはページ最下部の隠し2ファイル比較ツールから生成・反映してください。',
+          'patches_v34.json がまだ読み込まれていません。リポジトリの public/ フォルダに配置するか、上の「patches_v34.json を読み込む」ボタン、またはページ最下部の隠し2ファイル比較ツールから生成・反映してください。',
         zipNoBin: 'ZIP ファイル内に DN-X1600 の .bin ファームウェアが見つかりませんでした。公式 v2000 パッケージか確認してください。',
         baseMismatch: '入力ファイルの SHA-256 が公式純正 DN-X1600 v2000 ROM と一致しません。別の機種・バージョンではないか確認してください。',
         sizeMismatch: '入力 ROM のファイルサイズが想定と一致しません。公式 v2000 の .bin を使用してください。',
@@ -691,21 +691,21 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       menuPathValue: 'Utility → Audio → ParaSet',
       normalTab: 'Normal（12種）',
       isolatorTab: 'Isolator（12種 · 末尾 i）',
-      normalSummary: '共通出力レベル +2.2 dB。ノブ終端でも音が完全に途切れず、自然な馴染みとキャラクターを楽しめます。',
+      normalSummary: '純正比バンクゲイン補正（V_NormBoost = -0.04500f ／ 純正の12時分岐を廃止し左端7時バイパスからの XONE 型連続変化へ統一）。ノブ終端でも音が完全に途切れず、自然な馴染みとキャラクターを楽しめます。',
       isolatorSummary:
-        '共通出力レベル +2.6 dB（内部 +3.0 dB 底上げ設計）。ノブ終端 16:40〜17:00 の最後の 8 ステップだけで滑らかな S カーブでスッと無音へ消える「和食的」余韻設計。i+i 設定も可能。',
+        '純正比バンクゲイン補正（V_IsoBoost = -0.04250f ／ 12時中域ダンプ抑止 V_MidDGuard = 0.022f）。耳に優しい純正比バランスを保ちつつ、ノブ終端 16:40〜17:00 の最後の 8 ステップだけで滑らかな S カーブでスッと無音へ消える「和食的」余韻設計。i+i 設定も可能。',
       favoriteTag: '作者のお気に入り (～\'ω\'　)～',
       favoriteNote: '私のお気に入りは ACID と TUBE です！あなただけのお気に入りを見つけてください。',
       spiritTitle: '8bit 時代の説明書のように、全容はあえて書きません',
       spiritBody:
         'ユーザー個別のカスタム機能は実装できませんでしたが、その分みなさんが欲しがる 12 キャラクターを Normal と Isolator の両方に込めました。8bit 時代の説明書には最低限のことしか書かれておらず、その先は耳と実験に委ねられていました。あなたの感じ方を最優先にしたいので、開発ノートのヒントだけ置いておきます。',
-      tuningTitle: 'v3.1 フィルター全面チューニング・開発ノート（抜粋）',
+      tuningTitle: 'v3.4 フィルター全面チューニング・開発ノート（抜粋）',
       tuningLead: 'Antigravity と私の自信作。実機でノブをひねったときの手応えと余韻にこだわりました。',
       tuningItems: [
         {
           id: 'ISO',
           name: 'Isolator 全12種 (...i)',
-          desc: 'シームレスな +3.0 dB 相当ブースト（1.0 + 0.41*env）を搭載。16:40 まで音圧と余韻を枯らさずキープし、最後の 16:40〜17:00（8ステップ）だけで S カーブ（u²(3-2u)）によりスッと無音へ溶ける主役バランス。',
+          desc: '純正比ベースで再整理（V_IsoBoost = -0.04250f・12時中域ダンプ抑止 V_MidDGuard = 0.022f）。過度な音圧を抑えつつ 16:40 まで余韻をキープし、最後の 16:40〜17:00（8ステップ）だけで S カーブ（u²(3-2u)）によりスッと無音へ溶けます。',
         },
         {
           id: 'DF303',
@@ -730,7 +730,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         {
           id: 'XONE',
           name: 'XONE1・XONE2 / ACID・ECSTSY',
-          desc: 'XONE2 は元気力と音圧感を底上げ、XONE1 は完璧な軸を保ちつつ高域エッジを微増。ACID / ECSTSY は好評の個性を維持したままアイソ側を +3 dB ＆余韻化。',
+          desc: 'XONE2 は柔らかなバランスと適度な音圧、XONE1 は聴き疲れしないクールな 14% スタガー基準。ACID / ECSTSY も好評の個性を維持したまま純正比ベースの落ち着いたアイソ余韻へ調整。',
         },
       ],
     },
@@ -743,7 +743,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         '改良された高精度 Auto-BPM カウンター',
         'whatmeansgithub 氏の Mac 向け USB オーディオコード統合',
       ],
-      commonLevels: '共通フィルター出力設定：Normal +2.2 dB · Isolator +2.6 dB',
+      commonLevels: '純正比バンクゲイン補正：Normal -0.04500f · Isolator -0.04250f · 12時中域ガード +0.022f',
       tableHeaders: {
         variant: 'バージョン',
         summary: '構成概要',
@@ -814,7 +814,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       platformLabel: '使用 OS（USB・書込環境）',
       commentLabel: '感想・長時間稼働ログ・バグ報告（絵文字OK）',
       commentPlaceholder:
-        '例：v3.1B を自宅の小さな音で2時間ほどテストしました！ACID i の余韻が最高です🎧 Mac でも USB 認識しました🍎',
+        '例：v3.4B を自宅の小さな音で2時間ほどテストしました！ACID i の余韻が最高です🎧 Mac でも USB 認識しました🍎',
       emojiHint: 'ワンクリックで絵文字を挿入:',
       submitBtn: '掲示板に投稿する',
       submittingBtn: '送信中...',
@@ -834,15 +834,15 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       closeBtn: 'コンソールを閉じる',
       title: '隠しエンジニア室 — 2ファイル比較 ＆ パッチ JSON ビルダー',
       subtitle:
-        'おめでとう、よく見つけました！手元の公式純正 v2000 .bin と改造済み .bin（A/B/C）をブラウザ内だけでバイト比較し、このサイト用の新しい patches_v31.json を直接生成・即テストできます。',
+        'おめでとう、よく見つけました！手元の公式純正 v2000 .bin と改造済み .bin（A/B/C）をブラウザ内だけでバイト比較し、このサイト用の新しい patches_v34.json を直接生成・即テストできます。',
       stepBase: '1. 公式純正ベース ROM（base_vanilla.bin）',
       stepBaseHint: '公式 DN-X1600 v2000 の無改造 .bin を選択',
       stepVariants: '2. 改造済み CFW ROM（必要なバージョンだけ選択可）',
       stepVariantsHint: 'A / B / C の改造済み .bin をドロップまたは選択（1つからでも生成OK）',
       generateBtn: '全バイト比較してパッチ JSON を生成',
       generatingBtn: 'バイナリ比較 ＆ SHA-256 計算中...',
-      downloadJsonBtn: 'patches_v31.json を保存',
-      downloadJsBtn: 'patches_v31.js を保存（ローカル file:// 互換）',
+      downloadJsonBtn: 'patches_v34.json を保存',
+      downloadJsBtn: 'patches_v34.js を保存（ローカル file:// 互換）',
       hotLoadBtn: 'この画面のパッチャーへ今すぐ反映してテスト',
       hotLoadedBadge: '上のパッチャーに反映済み！',
       summaryTitle: '差分抽出結果',
@@ -851,7 +851,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       checksumLabel: '32-bit LE チェックサム',
       baseHashLabel: '純正ベース ROM SHA-256',
       deployGuide:
-        '保存した patches_v31.json を GitHub リポジトリの public/ フォルダ（または index.html と同じ階層）に置くだけで、次回から自動読み込みされます。',
+        '保存した patches_v34.json を GitHub リポジトリの public/ フォルダ（または index.html と同じ階層）に置くだけで、次回から自動読み込みされます。',
     },
     footer: {
       respectLine: '16年前の Denon DN-X1600 開発陣、whatmeansgithub 氏、そして世界中のハードウェア探求者たちへ。',
@@ -871,7 +871,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       board: 'Foro',
     },
     hero: {
-      vfdLine1: '<<HACK OR NOTHING>> v3.1',
+      vfdLine1: '<<HACK OR NOTHING>> v3.4',
       vfdLine2: 'DENON DN-X1600 · 24 FILTERS · AUTO-BPM · MAC USB',
       headline: 'Redescubre el clásico Denon DN-X1600 de hace 16 años con tus propios oídos.',
       subline:
@@ -889,7 +889,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         filtersLabel: 'Filtros totales',
         filtersValue: '24 (12 × 2)',
         buildsLabel: 'Versiones',
-        buildsValue: 'v3.1 A / B / C',
+        buildsValue: 'v3.4 A / B / C',
         statusLabel: 'Edad del prototipo',
         statusValue: '10 días · Beta',
         usbLabel: 'Audio USB',
@@ -962,9 +962,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       dropHint: 'Arrastra aquí el .zip o .bin oficial DN-X1600 v2000',
       dropSubhint: 'Acepta el .zip directo (descompresión automática en JS, verificación SHA-256 y checksum 32-bit LE)',
       selectFileBtn: 'Elegir archivo',
-      patchStatusReady: 'Definiciones de parche cargadas (v3.1 A / B / C listas)',
+      patchStatusReady: 'Definiciones de parche cargadas (v3.4 A / B / C listas)',
       patchStatusMissing: 'JSON de parches aún no cargado (genéralo abajo o cárgalo manualmente)',
-      patchLoadManualBtn: 'Cargar patches_v31.json',
+      patchLoadManualBtn: 'Cargar patches_v34.json',
       patchOpenStudioHint: 'O genera un nuevo JSON en la herramienta oculta al final de la página',
       steps: {
         read: 'Leyendo archivo',
@@ -983,7 +983,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       resetBtn: 'Parchear otro archivo',
       errors: {
         noPatchData:
-          'patches_v31.json aún no está cargado. Colócalo en public/, usa el botón superior o créalo en el generador oculto al final de la página.',
+          'patches_v34.json aún no está cargado. Colócalo en public/, usa el botón superior o créalo en el generador oculto al final de la página.',
         zipNoBin: 'No se encontró ningún .bin de DN-X1600 dentro del ZIP. Verifica que sea el paquete oficial v2000.',
         baseMismatch: 'El SHA-256 de entrada no coincide con la ROM oficial DN-X1600 v2000.',
         sizeMismatch: 'El tamaño en bytes no coincide con la ROM oficial v2000.',
@@ -998,21 +998,21 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       menuPathValue: 'Utility → Audio → ParaSet',
       normalTab: 'Normal (12)',
       isolatorTab: 'Isolator (12 · sufijo i)',
-      normalSummary: 'Nivel común +2.2 dB. Mantiene continuidad musical sin cortar al silencio total en los extremos.',
+      normalSummary: 'Ganancia de banco relativa al FW oficial (V_NormBoost = -0.04500f; barrido continuo XONE desde bypass a las 7h). Mantiene continuidad musical sin cortar al silencio total en los extremos.',
       isolatorSummary:
-        'Nivel común +2.6 dB (empuje interno +3.0 dB). Mantiene cuerpo hasta las 16:40 y se desvanece suavemente al silencio en los últimos 8 pasos (16:40–17:00) con curva en S. Permite i+i.',
+        'Ganancia de banco relativa al FW oficial (V_IsoBoost = -0.04250f; protección de medios V_MidDGuard = 0.022f). Mantiene cuerpo hasta las 16:40 con presión controlada y se desvanece suavemente al silencio en los últimos 8 pasos (16:40–17:00) con curva en S. Permite i+i.',
       favoriteTag: 'Favoritos del autor (～\'ω\'　)～',
       favoriteNote: 'Mis favoritos son ACID y TUBE — ¡descubre el tuyo!',
       spiritTitle: 'Como un manual de 8 bits: deja que tus oídos decidan',
       spiritBody:
         'Como no pude implementar edición individual por usuario, incluí los 12 caracteres más deseados en Normal e Isolator. Como los viejos manuales de 8 bits, aquí solo dejo pistas para que descubras el resto escuchando.',
-      tuningTitle: 'Notas de ajuste de filtros v3.1 (extracto)',
+      tuningTitle: 'Notas de ajuste de filtros v3.4 (extracto)',
       tuningLead: 'Un trabajo hecho con cariño junto a Antigravity, afinado para el tacto del potenciómetro.',
       tuningItems: [
         {
           id: 'ISO',
           name: 'Los 12 Isolators (...i)',
-          desc: 'Empuje fluido de +3.0 dB (1.0 + 0.41*env) con energía intacta hasta 16:40 y caída en curva S (u²(3-2u)) en los últimos 8 pasos hasta 17:00.',
+          desc: 'Calibrado respecto al FW oficial (V_IsoBoost = -0.04250f, V_MidDGuard = 0.022f), manteniendo cuerpo hasta 16:40 y caída en curva S (u²(3-2u)) en los últimos 8 pasos hasta 17:00.',
         },
         {
           id: 'DF303',
@@ -1037,7 +1037,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         {
           id: 'XONE',
           name: 'XONE1 · XONE2 / ACID · ECSTSY',
-          desc: 'XONE2 gana pegada; XONE1 añade un toque de brillo en agudos. ACID y ECSTSY mantienen su esencia con Isolator +3 dB.',
+          desc: 'XONE2 ofrece pegada equilibrada; XONE1 mantiene su base fría y sin fatiga (14% stagger). ACID y ECSTSY conservan su esencia con la ganancia Isolator calibrada respecto al FW oficial.',
         },
       ],
     },
@@ -1050,7 +1050,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         'Contador Auto-BPM de alta precisión mejorado',
         'Código USB UAC 2.0 para Mac de whatmeansgithub',
       ],
-      commonLevels: 'Niveles de salida comunes: Normal +2.2 dB · Isolator +2.6 dB',
+      commonLevels: 'Ganancia relativa al FW oficial: Normal -0.04500f · Isolator -0.04250f · MidGuard +0.022f',
       tableHeaders: {
         variant: 'Versión',
         summary: 'Descripción',
@@ -1120,7 +1120,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       filterNone: 'Aún explorando / Ninguno',
       platformLabel: 'Sistema operativo',
       commentLabel: 'Experiencia, horas de prueba y notas (emojis OK)',
-      commentPlaceholder: 'Ej: Probé v3.1B en casa a volumen bajo durante 2 horas — ACID i suena brutal 🎧',
+      commentPlaceholder: 'Ej: Probé v3.4B en casa a volumen bajo durante 2 horas — ACID i suena brutal 🎧',
       emojiHint: 'Insertar emoji rápido:',
       submitBtn: 'Publicar reporte',
       submittingBtn: 'Enviando...',
@@ -1140,15 +1140,15 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       closeBtn: 'Cerrar consola',
       title: 'Sala secreta — Comparador de 2 archivos y generador JSON',
       subtitle:
-        '¡Buen ojo! Compara localmente tu .bin original v2000 con tus .bin modificados (A/B/C) para generar patches_v31.json y probarlo al instante arriba.',
+        '¡Buen ojo! Compara localmente tu .bin original v2000 con tus .bin modificados (A/B/C) para generar patches_v34.json y probarlo al instante arriba.',
       stepBase: '1. ROM oficial original (base_vanilla.bin)',
       stepBaseHint: 'Selecciona tu .bin oficial DN-X1600 v2000 sin modificar',
       stepVariants: '2. ROMs CFW modificadas (A / B / C)',
       stepVariantsHint: 'Selecciona uno o varios archivos .bin modificados',
       generateBtn: 'Comparar bytes y crear JSON',
       generatingBtn: 'Comparando binarios y calculando SHA-256...',
-      downloadJsonBtn: 'Descargar patches_v31.json',
-      downloadJsBtn: 'Descargar patches_v31.js (local file://)',
+      downloadJsonBtn: 'Descargar patches_v34.json',
+      downloadJsBtn: 'Descargar patches_v34.js (local file://)',
       hotLoadBtn: 'Cargar arriba para probar ahora',
       hotLoadedBadge: '¡Cargado en el parcheador!',
       summaryTitle: 'Resumen de diferencias',
@@ -1156,7 +1156,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       chunksLabel: 'Bloques diff',
       checksumLabel: 'Checksum 32-bit LE',
       baseHashLabel: 'SHA-256 base oficial',
-      deployGuide: 'Guarda patches_v31.json en la carpeta public/ de tu repositorio GitHub Pages para cargarlo automáticamente.',
+      deployGuide: 'Guarda patches_v34.json en la carpeta public/ de tu repositorio GitHub Pages para cargarlo automáticamente.',
     },
     footer: {
       respectLine: 'Dedicado a los ingenieros del Denon DN-X1600 de hace 16 años, a whatmeansgithub y a los exploradores del hardware.',
@@ -1176,7 +1176,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       board: 'Test-Board',
     },
     hero: {
-      vfdLine1: '<<HACK OR NOTHING>> v3.1',
+      vfdLine1: '<<HACK OR NOTHING>> v3.4',
       vfdLine2: 'DENON DN-X1600 · 24 FILTERS · AUTO-BPM · MAC USB',
       headline: 'Entdecke den 16 Jahre alten Denon DN-X1600 mit deinen eigenen Ohren neu.',
       subline:
@@ -1194,7 +1194,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         filtersLabel: 'Filter gesamt',
         filtersValue: '24 (12 × 2)',
         buildsLabel: 'Builds',
-        buildsValue: 'v3.1 A / B / C',
+        buildsValue: 'v3.4 A / B / C',
         statusLabel: 'Prototyp-Alter',
         statusValue: '10 Tage · Beta',
         usbLabel: 'USB-Audio',
@@ -1267,9 +1267,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       dropHint: 'Offizielle DN-X1600 v2000 .zip oder .bin hierher ziehen',
       dropSubhint: 'Akzeptiert .zip direkt (reines JS-Unzip, SHA-256 & 32-bit LE Checksum-Prüfung)',
       selectFileBtn: 'Datei wählen',
-      patchStatusReady: 'Patch-Definitionen geladen (v3.1 A / B / C bereit)',
+      patchStatusReady: 'Patch-Definitionen geladen (v3.4 A / B / C bereit)',
       patchStatusMissing: 'Patch-JSON noch nicht geladen (unten erzeugen oder manuell laden)',
-      patchLoadManualBtn: 'patches_v31.json laden',
+      patchLoadManualBtn: 'patches_v34.json laden',
       patchOpenStudioHint: 'Oder unten im versteckten 2-Datei-Diff-Tool neu erstellen',
       steps: {
         read: 'Datei lesen',
@@ -1288,7 +1288,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       resetBtn: 'Weitere Datei patchen',
       errors: {
         noPatchData:
-          'patches_v31.json ist noch nicht geladen. Lege sie in public/ ab, lade sie oben oder erzeuge sie im versteckten Diff-Tool ganz unten.',
+          'patches_v34.json ist noch nicht geladen. Lege sie in public/ ab, lade sie oben oder erzeuge sie im versteckten Diff-Tool ganz unten.',
         zipNoBin: 'Keine DN-X1600 .bin-Datei im ZIP gefunden. Bitte offizielles v2000-Archiv prüfen.',
         baseMismatch: 'Eingabe-SHA-256 stimmt nicht mit der offiziellen DN-X1600 v2000 ROM überein.',
         sizeMismatch: 'Dateigröße passt nicht zur erwarteten v2000-ROM.',
@@ -1303,21 +1303,21 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       menuPathValue: 'Utility → Audio → ParaSet',
       normalTab: 'Normal (12)',
       isolatorTab: 'Isolator (12 · Endung i)',
-      normalSummary: 'Gemeinsamer Pegel +2.2 dB. Musikalische Kontinuität ohne harten Total-Cut am Anschlag.',
+      normalSummary: 'Bank-Gain relativ zur Original-FW (V_NormBoost = -0.04500f; XONE-Sweep ab 7-Uhr-Bypass statt 12-Uhr-Split). Musikalische Kontinuität ohne harten Total-Cut am Anschlag.',
       isolatorSummary:
-        'Gemeinsamer Pegel +2.6 dB (+3.0 dB intern). Volle Kraft bis 16:40, danach sanfter S-Kurven-Fade zur Stille in den letzten 8 Schritten (16:40–17:00). Unterstützt i+i.',
+        'Bank-Gain relativ zur Original-FW (V_IsoBoost = -0.04250f; Mitten-Guard V_MidDGuard = 0.022f). Angenehm gezügelter Druck bis 16:40, danach sanfter S-Kurven-Fade zur Stille in den letzten 8 Schritten (16:40–17:00). Unterstützt i+i.',
       favoriteTag: 'Favoriten des Autors (～\'ω\'　)～',
       favoriteNote: 'Meine Favoriten sind ACID und TUBE — finde deinen eigenen Favoriten!',
       spiritTitle: 'Wie ein 8-Bit-Handbuch: Entdecke den Rest mit deinen Ohren',
       spiritBody:
         'Statt individueller User-Presets stecken alle 12 beliebten Charaktere in Normal und Isolator. Wie früher bei 8-Bit-Handbüchern verraten wir nur das Nötigste — der Rest gehört deinem Gehör.',
-      tuningTitle: 'v3.1 Filter-Tuning-Notizen (Auszug)',
+      tuningTitle: 'v3.4 Filter-Tuning-Notizen (Auszug)',
       tuningLead: 'Gemeinsam mit Antigravity für direktes Drehgefühl und Präsenz abgestimmt.',
       tuningItems: [
         {
           id: 'ISO',
           name: 'Alle 12 Isolatoren (...i)',
-          desc: 'Nahtloser +3.0 dB Schub (1.0 + 0.41*env) bis 16:40 und feine S-Kurve (u²(3-2u)) in den letzten 8 Schritten bis 17:00.',
+          desc: 'Relativ zur Original-FW abgestimmt (V_IsoBoost = -0.04250f, V_MidDGuard = 0.022f) — voller Körper bis 16:40 und feine S-Kurve (u²(3-2u)) in den letzten 8 Schritten bis 17:00.',
         },
         {
           id: 'DF303',
@@ -1342,7 +1342,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         {
           id: 'XONE',
           name: 'XONE1 · XONE2 / ACID · ECSTSY',
-          desc: 'XONE2 mit mehr Druck; XONE1 mit feiner Höhenkante. ACID & ECSTSY behalten ihren Charakter inkl. +3 dB Isolator-Fade.',
+          desc: 'XONE2 mit weicher Balance & Druck; XONE1 kühl und ermüdungsfrei (14% Stagger). ACID & ECSTSY behalten ihren Charakter mit dem auf Original-FW bezogenen Isolator-Pegel.',
         },
       ],
     },
@@ -1355,7 +1355,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         'Verbesserter Hochpräzisions-Auto-BPM-Zähler',
         'whatmeansgithub Mac UAC 2.0 USB-Audio-Code',
       ],
-      commonLevels: 'Filter-Ausgangspegel: Normal +2.2 dB · Isolator +2.6 dB',
+      commonLevels: 'Bank-Gain vs. Original-FW: Normal -0.04500f · Isolator -0.04250f · MidGuard +0.022f',
       tableHeaders: {
         variant: 'Version',
         summary: 'Inhalt',
@@ -1425,7 +1425,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       filterNone: 'Noch am Testen / Keiner',
       platformLabel: 'Betriebssystem',
       commentLabel: 'Erfahrung, Laufzeit & Hinweise (Emojis OK)',
-      commentPlaceholder: 'z.B. v3.1B 2 Stunden leise zu Hause getestet — ACID i klingt genial 🎧',
+      commentPlaceholder: 'z.B. v3.4B 2 Stunden leise zu Hause getestet — ACID i klingt genial 🎧',
       emojiHint: 'Emoji einfügen:',
       submitBtn: 'Bericht veröffentlichen',
       submittingBtn: 'Wird gesendet...',
@@ -1445,15 +1445,15 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       closeBtn: 'Konsole schließen',
       title: 'Geheimer Entwicklerraum — 2-Datei-Diff & Patch-JSON-Builder',
       subtitle:
-        'Stark gefunden! Vergleiche lokal deine originale v2000-.bin mit modifizierten A/B/C-.bin-Dateien, exportiere patches_v31.json und lade sie direkt in den Patcher oben.',
+        'Stark gefunden! Vergleiche lokal deine originale v2000-.bin mit modifizierten A/B/C-.bin-Dateien, exportiere patches_v34.json und lade sie direkt in den Patcher oben.',
       stepBase: '1. Offizielle Basis-ROM (base_vanilla.bin)',
       stepBaseHint: 'Unveränderte Denon DN-X1600 v2000 .bin wählen',
       stepVariants: '2. Modifizierte CFW-ROMs (A / B / C)',
       stepVariantsHint: 'Eine oder mehrere modifizierte .bin-Dateien wählen',
       generateBtn: 'Bytes vergleichen & JSON erzeugen',
       generatingBtn: 'Vergleiche Binaries & berechne SHA-256...',
-      downloadJsonBtn: 'patches_v31.json speichern',
-      downloadJsBtn: 'patches_v31.js speichern (file://)',
+      downloadJsonBtn: 'patches_v34.json speichern',
+      downloadJsBtn: 'patches_v34.js speichern (file://)',
       hotLoadBtn: 'Direkt oben im Patcher testen',
       hotLoadedBadge: 'Im Patcher geladen!',
       summaryTitle: 'Diff-Ergebnis',
@@ -1461,7 +1461,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       chunksLabel: 'Diff-Chunks',
       checksumLabel: '32-bit LE Prüfsumme',
       baseHashLabel: 'Basis-ROM SHA-256',
-      deployGuide: 'Lege patches_v31.json im Ordner public/ deines GitHub-Pages-Repos ab für automatisches Laden.',
+      deployGuide: 'Lege patches_v34.json im Ordner public/ deines GitHub-Pages-Repos ab für automatisches Laden.',
     },
     footer: {
       respectLine: 'Gewidmet den Denon-DN-X1600-Ingenieuren vor 16 Jahren, whatmeansgithub und Hardware-Entdeckern weltweit.',
@@ -1481,7 +1481,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       board: 'Forum',
     },
     hero: {
-      vfdLine1: '<<HACK OR NOTHING>> v3.1',
+      vfdLine1: '<<HACK OR NOTHING>> v3.4',
       vfdLine2: 'DENON DN-X1600 · 24 FILTERS · AUTO-BPM · MAC USB',
       headline: 'Redécouvrez la Denon DN-X1600 vieille de 16 ans avec vos propres oreilles.',
       subline:
@@ -1499,7 +1499,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         filtersLabel: 'Filtres totaux',
         filtersValue: '24 (12 × 2)',
         buildsLabel: 'Versions',
-        buildsValue: 'v3.1 A / B / C',
+        buildsValue: 'v3.4 A / B / C',
         statusLabel: 'Âge du prototype',
         statusValue: '10 jours · Bêta',
         usbLabel: 'Audio USB',
@@ -1572,9 +1572,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       dropHint: 'Glissez-déposez le .zip ou .bin officiel DN-X1600 v2000 ici',
       dropSubhint: 'Accepte directement le .zip (décompression JS, SHA-256 et somme 32-bit LE)',
       selectFileBtn: 'Choisir un fichier',
-      patchStatusReady: 'Définitions de patch chargées (v3.1 A / B / C prêtes)',
+      patchStatusReady: 'Définitions de patch chargées (v3.4 A / B / C prêtes)',
       patchStatusMissing: 'JSON de patch non chargé (générez-le en bas ou chargez-le manuellement)',
-      patchLoadManualBtn: 'Charger patches_v31.json',
+      patchLoadManualBtn: 'Charger patches_v34.json',
       patchOpenStudioHint: 'Ou créez un nouveau JSON via l’outil caché en bas de page',
       steps: {
         read: 'Lecture',
@@ -1593,7 +1593,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       resetBtn: 'Patcher un autre fichier',
       errors: {
         noPatchData:
-          'patches_v31.json n’est pas encore chargé. Placez-le dans public/, utilisez le bouton ci-dessus ou générez-le dans l’outil caché en bas.',
+          'patches_v34.json n’est pas encore chargé. Placez-le dans public/, utilisez le bouton ci-dessus ou générez-le dans l’outil caché en bas.',
         zipNoBin: 'Aucun fichier .bin DN-X1600 trouvé dans cette archive ZIP.',
         baseMismatch: 'Le SHA-256 d’entrée ne correspond pas à la ROM officielle DN-X1600 v2000.',
         sizeMismatch: 'La taille du fichier ne correspond pas à la ROM v2000.',
@@ -1608,21 +1608,21 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       menuPathValue: 'Utility → Audio → ParaSet',
       normalTab: 'Normal (12)',
       isolatorTab: 'Isolator (12 · suffixe i)',
-      normalSummary: 'Niveau commun +2.2 dB. Continuité musicale en bout de course sans coupure totale.',
+      normalSummary: 'Gain de banque relatif au FW officiel (V_NormBoost = -0.04500f ; balayage continu XONE depuis 7h). Continuité musicale en bout de course sans coupure totale.',
       isolatorSummary:
-        'Niveau commun +2.6 dB (+3.0 dB interne). Corps plein jusqu’à 16:40 puis fondu en courbe S vers le silence sur les 8 derniers crans (16:40–17:00). Compatible i+i.',
+        'Gain de banque relatif au FW officiel (V_IsoBoost = -0.04250f ; garde médium V_MidDGuard = 0.022f). Pression sonore maîtrisée jusqu’à 16:40 puis fondu en courbe S vers le silence sur les 8 derniers crans (16:40–17:00). Compatible i+i.',
       favoriteTag: 'Favoris de l’auteur (～\'ω\'　)～',
       favoriteNote: 'Mes préférés sont ACID et TUBE — découvrez le vôtre !',
       spiritTitle: 'L’esprit des manuels 8 bits : faites confiance à vos oreilles',
       spiritBody:
         'Faute de réglages personnalisés par utilisateur, nous avons offert 12 caractères riches en Normal et Isolator. Comme dans les manuels 8 bits, voici seulement quelques indices pour explorer par vous-même.',
-      tuningTitle: 'Notes de réglage filtres v3.1 (extrait)',
+      tuningTitle: 'Notes de réglage filtres v3.4 (extrait)',
       tuningLead: 'Façonné avec Antigravity pour la sensation sous les doigts et la présence.',
       tuningItems: [
         {
           id: 'ISO',
           name: 'Les 12 Isolators (...i)',
-          desc: 'Boost fluide +3.0 dB (1.0 + 0.41*env) jusqu’à 16:40 puis fondu délicat en courbe S (u²(3-2u)) sur les 8 derniers pas jusqu’à 17:00.',
+          desc: 'Calibré par rapport au FW officiel (V_IsoBoost = -0.04250f, V_MidDGuard = 0.022f) pour un confort d’écoute accru, tout en gardant le corps jusqu’à 16:40 et le fondu en courbe S (u²(3-2u)) sur les 8 derniers pas.',
         },
         {
           id: 'DF303',
@@ -1647,7 +1647,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         {
           id: 'XONE',
           name: 'XONE1 · XONE2 / ACID · ECSTSY',
-          desc: 'XONE2 gagne en punch ; XONE1 gagne une touche de mordant aigu. ACID & ECSTSY gardent leur âme avec Isolator +3 dB.',
+          desc: 'XONE2 offre un punch souple ; XONE1 reste frais et sans fatigue (14% stagger). ACID & ECSTSY conservent leur âme avec un niveau Isolator calibré sur le FW officiel.',
         },
       ],
     },
@@ -1660,7 +1660,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         'Compteur Auto-BPM haute précision amélioré',
         'Intégration USB Mac UAC 2.0 de whatmeansgithub',
       ],
-      commonLevels: 'Niveaux de sortie communs : Normal +2.2 dB · Isolator +2.6 dB',
+      commonLevels: 'Gain relatif au FW officiel : Normal -0.04500f · Isolator -0.04250f · MidGuard +0.022f',
       tableHeaders: {
         variant: 'Version',
         summary: 'Contenu',
@@ -1730,7 +1730,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       filterNone: 'En exploration / Aucun',
       platformLabel: 'Système OS',
       commentLabel: 'Ressenti, durée de test & remarques (emojis OK)',
-      commentPlaceholder: 'Ex : Testé v3.1B à bas volume 2h à la maison — ACID i est superbe 🎧',
+      commentPlaceholder: 'Ex : Testé v3.4B à bas volume 2h à la maison — ACID i est superbe 🎧',
       emojiHint: 'Insérer un emoji :',
       submitBtn: 'Publier le rapport',
       submittingBtn: 'Envoi...',
@@ -1750,15 +1750,15 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       closeBtn: 'Fermer la console',
       title: 'Atelier secret — Comparateur 2 fichiers & créateur JSON',
       subtitle:
-        'Bien joué ! Comparez localement votre .bin officiel v2000 et vos .bin modifiés (A/B/C) pour générer patches_v31.json et tester immédiatement ci-dessus.',
+        'Bien joué ! Comparez localement votre .bin officiel v2000 et vos .bin modifiés (A/B/C) pour générer patches_v34.json et tester immédiatement ci-dessus.',
       stepBase: '1. ROM de base officielle (base_vanilla.bin)',
       stepBaseHint: 'Sélectionnez votre .bin officiel DN-X1600 v2000 non modifié',
       stepVariants: '2. ROMs CFW modifiées (A / B / C)',
       stepVariantsHint: 'Sélectionnez un ou plusieurs .bin modifiés',
       generateBtn: 'Comparer les octets & générer le JSON',
       generatingBtn: 'Comparaison binaire & calcul SHA-256...',
-      downloadJsonBtn: 'Télécharger patches_v31.json',
-      downloadJsBtn: 'Télécharger patches_v31.js (local file://)',
+      downloadJsonBtn: 'Télécharger patches_v34.json',
+      downloadJsBtn: 'Télécharger patches_v34.js (local file://)',
       hotLoadBtn: 'Charger dans le patcheur ci-dessus',
       hotLoadedBadge: 'Chargé dans le patcheur !',
       summaryTitle: 'Résumé du diff',
@@ -1766,7 +1766,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       chunksLabel: 'Blocs diff',
       checksumLabel: 'Somme 32-bit LE',
       baseHashLabel: 'SHA-256 base officielle',
-      deployGuide: 'Placez patches_v31.json dans le dossier public/ de votre dépôt GitHub Pages pour le chargement automatique.',
+      deployGuide: 'Placez patches_v34.json dans le dossier public/ de votre dépôt GitHub Pages pour le chargement automatique.',
     },
     footer: {
       respectLine: 'Dédié aux ingénieurs Denon DN-X1600 d’il y a 16 ans, à whatmeansgithub et aux explorateurs matériel.',
@@ -1786,7 +1786,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       board: '测试留言板',
     },
     hero: {
-      vfdLine1: '<<HACK OR NOTHING>> v3.1',
+      vfdLine1: '<<HACK OR NOTHING>> v3.4',
       vfdLine2: 'DENON DN-X1600 · 24 FILTERS · AUTO-BPM · MAC USB',
       headline: '用你的双耳，重新发现 16 年前的经典 Denon DN-X1600。',
       subline:
@@ -1803,7 +1803,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         filtersLabel: '滤波器总数',
         filtersValue: '24种 (12×2)',
         buildsLabel: '发布版本',
-        buildsValue: 'v3.1 A / B / C',
+        buildsValue: 'v3.4 A / B / C',
         statusLabel: '原型阶段',
         statusValue: '仅10天 · 实验版',
         usbLabel: 'USB 音频',
@@ -1876,9 +1876,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       dropHint: '将官方 DN-X1600 v2000 的 .zip 或 .bin 拖放到此处',
       dropSubhint: '支持直接拖入 .zip（纯 JS 自动解压、SHA-256 与 32-bit LE 校验和验证）',
       selectFileBtn: '选择文件',
-      patchStatusReady: '补丁定义已加载（支持 v3.1 A / B / C）',
+      patchStatusReady: '补丁定义已加载（支持 v3.4 A / B / C）',
       patchStatusMissing: '尚未加载补丁 JSON（可在页面底部隐藏工具生成或手动加载）',
-      patchLoadManualBtn: '加载 patches_v31.json',
+      patchLoadManualBtn: '加载 patches_v34.json',
       patchOpenStudioHint: '或使用页面最底部的隐藏双文件对比工具生成',
       steps: {
         read: '读取文件',
@@ -1897,7 +1897,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       resetBtn: '处理其他文件',
       errors: {
         noPatchData:
-          '尚未加载 patches_v31.json。请将其放入仓库 public/ 目录、点击上方加载按钮，或在页面底部隐藏对比工具中生成。',
+          '尚未加载 patches_v34.json。请将其放入仓库 public/ 目录、点击上方加载按钮，或在页面底部隐藏对比工具中生成。',
         zipNoBin: 'ZIP 中未找到 DN-X1600 的 .bin 固件文件，请确认是否为官方 v2000 压缩包。',
         baseMismatch: '输入文件的 SHA-256 与官方原版 DN-X1600 v2000 ROM 不一致。',
         sizeMismatch: '输入 ROM 文件大小与预期不符。',
@@ -1912,21 +1912,21 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       menuPathValue: 'Utility → Audio → ParaSet',
       normalTab: 'Normal（12种）',
       isolatorTab: 'Isolator（12种 · 后缀 i）',
-      normalSummary: '统一输出 +2.2 dB。旋钮拧到底部不会彻底静音，保持自然过渡。',
+      normalSummary: '相对原厂 FW 整组增益校正（V_NormBoost = -0.04500f；取消原厂 12 点分裂，统一为左端 7 点旁通起的 XONE 连续扫频）。旋钮拧到底部不会彻底静音，保持自然过渡。',
       isolatorSummary:
-        '统一输出 +2.6 dB（内部 +3.0 dB 推力）。能量饱满保持至 16:40，仅在最后 8 步（16:40–17:00）以细腻 S 曲线平滑淡出至完全静音，支持 i+i 组合。',
+        '相对原厂 FW 整组增益校正（V_IsoBoost = -0.04250f；12 点中频抑制 V_MidDGuard = 0.022f）。以更护耳的声压保持能量至 16:40，仅在最后 8 步（16:40–17:00）以细腻 S 曲线平滑淡出至完全静音，支持 i+i 组合。',
       favoriteTag: '作者最爱 (～\'ω\'　)～',
       favoriteNote: '我最喜欢 ACID 和 TUBE，快去用耳朵发掘你的最爱！',
       spiritTitle: '像 8-bit 时代的说明书一样，把惊喜留给你的耳朵',
       spiritBody:
         '虽然没能做成自定义参数，但我们把大家最想要的 12 种性格做进了 Normal 和 Isolator。就像 8-bit 时代的说明书只写最基础的提示，剩下的美妙体验留给你亲自探索。',
-      tuningTitle: 'v3.1 滤波器全面调校笔记（节选）',
+      tuningTitle: 'v3.4 滤波器全面调校笔记（节选）',
       tuningLead: '与 Antigravity 一起打磨的手感与余韵之作。',
       tuningItems: [
         {
           id: 'ISO',
           name: '全部 12 种 Isolator (...i)',
-          desc: '内置无缝 +3.0 dB 推力（1.0 + 0.41*env），能量饱满持续到 16:40，最后 8 步以 S 曲线（u²(3-2u)）丝滑淡出至静音。',
+          desc: '以原厂 FW 为基准校准（V_IsoBoost = -0.04250f、12 点中频保护 V_MidDGuard = 0.022f），降低声压冲击并保留 16:40 饱满余韵与最后 8 步 S 曲线（u²(3-2u)）丝滑淡出。',
         },
         {
           id: 'DF303',
@@ -1951,7 +1951,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         {
           id: 'XONE',
           name: 'XONE1 · XONE2 / ACID · ECSTSY',
-          desc: 'XONE2 提升活力与声压；XONE1 微增高频锋芒；ACID / ECSTSY 保留招牌性格并升级 +3 dB Isolator 余韵。',
+          desc: 'XONE2 柔韧有力；XONE1 保持清冷耐听的 14% 错相基准；ACID / ECSTSY 保留招牌性格并采用相对原厂校准的克制 Isolator 余韵。',
         },
       ],
     },
@@ -1964,7 +1964,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         '升级版高精度 Auto-BPM 节拍器',
         '集成 whatmeansgithub 的 Mac UAC 2.0 USB 音频代码',
       ],
-      commonLevels: '统一滤波输出电平：Normal +2.2 dB · Isolator +2.6 dB',
+      commonLevels: '相对原厂 FW 整组增益：Normal -0.04500f · Isolator -0.04250f · 中频保护 +0.022f',
       tableHeaders: {
         variant: '版本',
         summary: '说明',
@@ -2034,7 +2034,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       filterNone: '还在体验 / 暂未选择',
       platformLabel: '使用系统',
       commentLabel: '使用感受、测试时长与 Bug 反馈（支持表情）',
-      commentPlaceholder: '例如：在家低音量测试了 v3.1B 两小时，ACID i 的余韵太棒了 🎧',
+      commentPlaceholder: '例如：在家低音量测试了 v3.4B 两小时，ACID i 的余韵太棒了 🎧',
       emojiHint: '一键插入表情：',
       submitBtn: '发布到留言板',
       submittingBtn: '提交中...',
@@ -2054,15 +2054,15 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       closeBtn: '关闭控制台',
       title: '隐藏工程师室 — 双文件对比与补丁 JSON 生成器',
       subtitle:
-        '恭喜发现彩蛋！在浏览器本地对比官方原版 v2000 .bin 与魔改版 A/B/C .bin，即可直接生成 patches_v31.json 并立即加载到上方测试。',
+        '恭喜发现彩蛋！在浏览器本地对比官方原版 v2000 .bin 与魔改版 A/B/C .bin，即可直接生成 patches_v34.json 并立即加载到上方测试。',
       stepBase: '1. 官方原版基础 ROM（base_vanilla.bin）',
       stepBaseHint: '选择未修改的官方 DN-X1600 v2000 .bin',
       stepVariants: '2. 魔改 CFW ROM（可任选 A / B / C）',
       stepVariantsHint: '拖入或选择对应版本的魔改 .bin',
       generateBtn: '全字节对比并生成补丁 JSON',
       generatingBtn: '正在逐字节对比并计算 SHA-256...',
-      downloadJsonBtn: '下载 patches_v31.json',
-      downloadJsBtn: '下载 patches_v31.js（本地 file://）',
+      downloadJsonBtn: '下载 patches_v34.json',
+      downloadJsBtn: '下载 patches_v34.js（本地 file://）',
       hotLoadBtn: '立即载入上方补丁工具测试',
       hotLoadedBadge: '已载入上方补丁工具！',
       summaryTitle: '差分结果摘要',
@@ -2070,7 +2070,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       chunksLabel: '差分块数',
       checksumLabel: '32-bit LE 校验和',
       baseHashLabel: '原版 ROM SHA-256',
-      deployGuide: '将 patches_v31.json 放入仓库的 public/ 目录即可让网站自动加载。',
+      deployGuide: '将 patches_v34.json 放入仓库的 public/ 目录即可让网站自动加载。',
     },
     footer: {
       respectLine: '致敬 16 年前的 Denon DN-X1600 工程师团队、whatmeansgithub 以及全世界的硬件探索者。',
@@ -2090,7 +2090,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       board: '테스트 게시판',
     },
     hero: {
-      vfdLine1: '<<HACK OR NOTHING>> v3.1',
+      vfdLine1: '<<HACK OR NOTHING>> v3.4',
       vfdLine2: 'DENON DN-X1600 · 24 FILTERS · AUTO-BPM · MAC USB',
       headline: '16년 전 명기 Denon DN-X1600을 당신의 귀로 다시 발견하세요.',
       subline:
@@ -2107,7 +2107,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         filtersLabel: '총 필터 수',
         filtersValue: '24종 (12×2)',
         buildsLabel: '공개 빌드',
-        buildsValue: 'v3.1 A / B / C',
+        buildsValue: 'v3.4 A / B / C',
         statusLabel: '프로토타입 단계',
         statusValue: '생후 10일 · 베타',
         usbLabel: 'USB 오디오',
@@ -2180,9 +2180,9 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       dropHint: '공식 DN-X1600 v2000 .zip 또는 .bin 파일을 여기에 드래그 앤 드롭',
       dropSubhint: '.zip 그대로 투입 가능 (순수 JS 자동 해제, SHA-256 및 32-bit LE 체크섬 검증)',
       selectFileBtn: '파일 선택',
-      patchStatusReady: '패치 정의 로드 완료 (v3.1 A / B / C 준비됨)',
+      patchStatusReady: '패치 정의 로드 완료 (v3.4 A / B / C 준비됨)',
       patchStatusMissing: '패치 JSON 미로드 (하단 숨김 도구에서 생성하거나 수동 로드)',
-      patchLoadManualBtn: 'patches_v31.json 불러오기',
+      patchLoadManualBtn: 'patches_v34.json 불러오기',
       patchOpenStudioHint: '또는 맨 아래 숨겨진 2파일 비교 도구에서 새로 생성하세요',
       steps: {
         read: '파일 읽기',
@@ -2201,7 +2201,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       resetBtn: '다른 파일 처리',
       errors: {
         noPatchData:
-          'patches_v31.json이 아직 로드되지 않았습니다. 저장소 public/ 폴더에 두거나 위 버튼, 또는 하단 숨김 도구에서 생성하세요.',
+          'patches_v34.json이 아직 로드되지 않았습니다. 저장소 public/ 폴더에 두거나 위 버튼, 또는 하단 숨김 도구에서 생성하세요.',
         zipNoBin: 'ZIP 안에서 DN-X1600 .bin 펌웨어를 찾지 못했습니다. 공식 v2000 파일인지 확인하세요.',
         baseMismatch: '입력 파일의 SHA-256이 공식 순정 DN-X1600 v2000 ROM과 일치하지 않습니다.',
         sizeMismatch: '입력 ROM 크기가 예상과 다릅니다.',
@@ -2216,21 +2216,21 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       menuPathValue: 'Utility → Audio → ParaSet',
       normalTab: 'Normal (12종)',
       isolatorTab: 'Isolator (12종 · 끝 i)',
-      normalSummary: '공통 출력 +2.2 dB. 노브 끝에서도 소리가 완전히 끊기지 않아 자연스러운 연결이 가능합니다.',
+      normalSummary: '순정 FW 대비 뱅크 게인 보정 (V_NormBoost = -0.04500f / 순정 12시 분기 대신 7시 바이패스 XONE 연속 스윕). 노브 끝에서도 소리가 완전히 끊기지 않아 자연스러운 연결이 가능합니다.',
       isolatorSummary:
-        '공통 출력 +2.6 dB (내부 +3.0 dB 부스트). 16:40까지 풍부한 에너지와 여운을 유지하다 마지막 8스텝(16:40~17:00)에서만 S커브로 매끄럽게 무음으로 사라집니다. i+i 조합 가능.',
+        '순정 FW 대비 뱅크 게인 보정 (V_IsoBoost = -0.04250f / 12시 중역 딥 억제 V_MidDGuard = 0.022f). 귀에 부담이 덜한 균형으로 16:40까지 여운을 유지하다 마지막 8스텝(16:40~17:00)에서만 S커브로 매끄럽게 무음으로 사라집니다. i+i 조합 가능.',
       favoriteTag: '제작자 최애 (～\'ω\'　)～',
       favoriteNote: '제 최애는 ACID와 TUBE입니다! 여러분만의 최애 필터를 찾아보세요.',
       spiritTitle: '8비트 시절 설명서처럼, 나머지는 귀로 발견하세요',
       spiritBody:
         '사용자 개별 커스텀 대신 원하는 12가지 개성을 Normal과 Isolator에 모두 담았습니다. 최소한의 힌트만 남기던 8비트 설명서처럼, 진짜 매력은 직접 노브를 돌려 느끼시길 바랍니다.',
-      tuningTitle: 'v3.1 필터 튜닝 개발 노트 (발췌)',
+      tuningTitle: 'v3.4 필터 튜닝 개발 노트 (발췌)',
       tuningLead: 'Antigravity와 함께 손맛과 여운에 집중해 조율했습니다.',
       tuningItems: [
         {
           id: 'ISO',
           name: 'Isolator 전체 12종 (...i)',
-          desc: '매끄러운 +3.0 dB 부스트(1.0 + 0.41*env)와 16:40까지 유지되는 에너지, 마지막 8스텝 S커브(u²(3-2u)) 무음 페이드.',
+          desc: '순정 FW 기준으로 재정비(V_IsoBoost = -0.04250f, 12시 중역 가드 V_MidDGuard = 0.022f)하여 과도한 음압을 억제하면서도 16:40까지의 여운과 마지막 8스텝 S커브(u²(3-2u)) 페이드를 유지했습니다.',
         },
         {
           id: 'DF303',
@@ -2255,7 +2255,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         {
           id: 'XONE',
           name: 'XONE1 · XONE2 / ACID · ECSTSY',
-          desc: 'XONE2는 펀치감 강화, XONE1은 고역 엣지 미세 추가. ACID / ECSTSY는 고유 개성을 유지하며 아이소 +3 dB 적용.',
+          desc: 'XONE2는 부드러운 균형과 적당한 펀치, XONE1은 피로감 적은 쿨한 14% 스태거 기준. ACID / ECSTSY도 고유 개성을 유지하며 순정 기준의 차분한 아이소 여운을 적용했습니다.',
         },
       ],
     },
@@ -2268,7 +2268,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
         '개선된 고정밀 Auto-BPM 카운터',
         'whatmeansgithub Mac UAC 2.0 USB 오디오 코드 통합',
       ],
-      commonLevels: '공통 필터 출력 레벨: Normal +2.2 dB · Isolator +2.6 dB',
+      commonLevels: '순정 FW 대비 뱅크 게인: Normal -0.04500f · Isolator -0.04250f · 12시 중역 가드 +0.022f',
       tableHeaders: {
         variant: '버전',
         summary: '구성 설명',
@@ -2338,7 +2338,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       filterNone: '아직 탐색 중 / 선택 안 함',
       platformLabel: '사용 OS',
       commentLabel: '후기, 테스트 시간 및 버그 제보 (이모지 OK)',
-      commentPlaceholder: '예: 집에서 작은 볼륨으로 v3.1B 2시간 테스트했어요! ACID i 여운 최고입니다 🎧',
+      commentPlaceholder: '예: 집에서 작은 볼륨으로 v3.4B 2시간 테스트했어요! ACID i 여운 최고입니다 🎧',
       emojiHint: '원클릭 이모지 삽입:',
       submitBtn: '게시판에 등록',
       submittingBtn: '전송 중...',
@@ -2358,15 +2358,15 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       closeBtn: '콘솔 닫기',
       title: '숨겨진 엔지니어실 — 2파일 비교 & 패치 JSON 빌더',
       subtitle:
-        '잘 찾으셨네요! 순정 v2000 .bin과 개조 .bin(A/B/C)을 브라우저 안에서 직접 비교해 새 patches_v31.json을 만들고 위 패처에 바로 반영해 테스트할 수 있습니다.',
+        '잘 찾으셨네요! 순정 v2000 .bin과 개조 .bin(A/B/C)을 브라우저 안에서 직접 비교해 새 patches_v34.json을 만들고 위 패처에 바로 반영해 테스트할 수 있습니다.',
       stepBase: '1. 공식 순정 베이스 ROM (base_vanilla.bin)',
       stepBaseHint: '수정되지 않은 공식 DN-X1600 v2000 .bin 선택',
       stepVariants: '2. 개조된 CFW ROM (A / B / C 선택)',
       stepVariantsHint: '필요한 버전의 개조 .bin 파일 선택',
       generateBtn: '전체 바이트 비교 & 패치 JSON 생성',
       generatingBtn: '바이너리 비교 및 SHA-256 계산 중...',
-      downloadJsonBtn: 'patches_v31.json 저장',
-      downloadJsBtn: 'patches_v31.js 저장 (로컬 file://)',
+      downloadJsonBtn: 'patches_v34.json 저장',
+      downloadJsBtn: 'patches_v34.js 저장 (로컬 file://)',
       hotLoadBtn: '위 패처에 바로 반영해 테스트',
       hotLoadedBadge: '위 패처에 반영 완료!',
       summaryTitle: '차분 추출 결과',
@@ -2374,7 +2374,7 @@ export const TRANSLATIONS: Record<Locale, TranslationDictionary> = {
       chunksLabel: '차분 청크',
       checksumLabel: '32-bit LE 체크섬',
       baseHashLabel: '순정 ROM SHA-256',
-      deployGuide: '저장한 patches_v31.json을 GitHub 저장소의 public/ 폴더에 두면 자동으로 로드됩니다.',
+      deployGuide: '저장한 patches_v34.json을 GitHub 저장소의 public/ 폴더에 두면 자동으로 로드됩니다.',
     },
     footer: {
       respectLine: '16년 전 Denon DN-X1600 엔지니어들, whatmeansgithub 님, 그리고 전 세계 하드웨어 탐험가들에게 바칩니다.',

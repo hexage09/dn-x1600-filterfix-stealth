@@ -58,7 +58,7 @@ service cloud.firestore {
           'isPublic',
           'createdAt'
         ])
-        && data.version in ['A', 'B', 'C']
+        && data.version in ['3.4A', '3.4B', '3.4C']
         && data.rating is int
         && data.rating >= 1
         && data.rating <= 5
